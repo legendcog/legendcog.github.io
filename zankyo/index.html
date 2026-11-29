@@ -284,7 +284,7 @@ footer small { display: block; margin-top: 36px; font-family: var(--en); letter-
     <li><a class="l" href="#chara">Character</a></li>
     <li><a class="l" href="#system">System</a></li>
     <li><a class="l" href="#spec">Spec</a></li>
-    <li><a class="np" href="play/">遊ぶ</a></li>
+    <li><a class="np" href="https://zankyo.legendcog.com/">遊ぶ</a></li>
   </ul>
 </header>
 
@@ -299,7 +299,7 @@ footer small { display: block; margin-top: 36px; font-family: var(--en); letter-
     <div class="rule"></div>
     <p class="copy">17時30分、彼女のピアノは<br>たしかに鳴っていた。</p>
     <div class="tags"><span><b>学園ミステリー</b></span><span><b>推理アドベンチャー</b></span><span><b>マルチエンディング</b></span></div>
-    <div class="cta"><a class="playbtn" href="play/"><b>ブラウザで無料で遊ぶ</b><i>▶</i></a><small>登録不要 ／ パソコン・スマートフォン</small></div>
+    <div class="cta"><a class="playbtn" href="https://zankyo.legendcog.com/"><b>ブラウザで無料で遊ぶ</b><i>▶</i></a><small>登録不要 ／ パソコン・スマートフォン</small></div>
   </div>
   <div class="vline">文化祭の前夜、雨の校舎に閉じこめられた九人。</div>
   <div class="scroll">SCROLL</div>
@@ -467,7 +467,7 @@ footer small { display: block; margin-top: 36px; font-family: var(--en); letter-
       <li>ホーム画面にできた「十七時の残響」のアイコンから遊びます</li>
     </ol>
     <div class="go">
-      <a class="playbtn" href="play/"><b>ゲームの画面を開く</b><i>▶</i></a>
+      <a class="playbtn" href="https://zankyo.legendcog.com/"><b>ゲームの画面を開く</b><i>▶</i></a>
       <button type="button" class="close" id="appSheetX">閉じる</button>
     </div>
   </div>
@@ -476,7 +476,7 @@ footer small { display: block; margin-top: 36px; font-family: var(--en); letter-
 <footer>
   <div class="ft">十七時<i>の</i>残響</div>
   <p>17時30分、彼女のピアノはたしかに鳴っていた。</p>
-  <div class="cta"><a class="playbtn" href="play/"><b>ブラウザで無料で遊ぶ</b><i>▶</i></a><small>登録不要 ／ はじめての方で1時間〜1時間半</small></div>
+  <div class="cta"><a class="playbtn" href="https://zankyo.legendcog.com/"><b>ブラウザで無料で遊ぶ</b><i>▶</i></a><small>登録不要 ／ はじめての方で1時間〜1時間半</small></div>
   <small>© LEGENDCOG</small><br>
   <a class="home" href="https://legendcog.com/">LEGENDCOG 公式サイトへ（ほかの作品）</a>
 </footer>
@@ -492,7 +492,7 @@ footer small { display: block; margin-top: 36px; font-family: var(--en); letter-
   if (!(ios || android) || app) return;
   const sh = document.getElementById("appSheet");
   sh.dataset.os = ios ? "ios" : "android";
-  document.querySelectorAll('a[href="play/"]').forEach(a => { if (!sh.contains(a)) a.addEventListener("click", ev => { ev.preventDefault(); sh.classList.add("on"); }); });
+  document.querySelectorAll('a[href="https://zankyo.legendcog.com/"]').forEach(a => { if (!sh.contains(a)) a.addEventListener("click", ev => { ev.preventDefault(); sh.classList.add("on"); }); });
   const off = () => sh.classList.remove("on");
   document.getElementById("appSheetX").addEventListener("click", off);
   sh.addEventListener("click", ev => { if (ev.target === sh) off(); });
