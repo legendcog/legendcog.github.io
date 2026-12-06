@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LEGENDCOG">
 <meta property="og:title" content="LEGENDCOG — Independent Game Studio">
-<meta property="og:description" content="宇宙サバイバルクラフト、実際の時間で育てる育成RPG、文章で遊ぶRPG、ダイスで進むテキストRPG、星座カードバトル、島ぐらし、学園ミステリー、3DRPG――8つの世界を手がけるインディーゲームスタジオ。伝説は、ここで組み上がる。">
+<meta property="og:description" content="宇宙サバイバルクラフト、実際の時間で育てる育成RPG、文章で遊ぶRPG、ダイスで進むテキストRPG、星座カードバトル、島ぐらし、学園ミステリー、妖怪の囲いパズル、3DRPG――9つの世界を手がけるインディーゲームスタジオ。伝説は、ここで組み上がる。">
 <meta property="og:url" content="https://legendcog.com/">
 <meta property="og:image" content="https://legendcog.com/assets/ogp.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LEGENDCOG — Independent Game Studio">
-<meta name="twitter:description" content="宇宙サバイバルクラフト、実際の時間で育てる育成RPG、文章で遊ぶRPG、ダイスで進むテキストRPG、星座カードバトル、島ぐらし、学園ミステリー、3DRPG――8つの世界を手がけるインディーゲームスタジオ。">
+<meta name="twitter:description" content="宇宙サバイバルクラフト、実際の時間で育てる育成RPG、文章で遊ぶRPG、ダイスで進むテキストRPG、星座カードバトル、島ぐらし、学園ミステリー、妖怪の囲いパズル、3DRPG――9つの世界を手がけるインディーゲームスタジオ。">
 <meta name="twitter:image" content="https://legendcog.com/assets/ogp.png?v=2">
 <meta name="theme-color" content="#07080e">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -342,7 +342,7 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--faint)}
       <div class="sh">
         <div class="rv">
           <div class="en">Titles</div>
-          <h2 data-en="Eight worlds, in the making.">いま、8つの世界を。</h2>
+          <h2 data-en="Nine worlds, in the making.">いま、9つの世界を。</h2>
           <p class="k" data-en="Some you can play today, some are on their way. Each one chases a feel you can only get from that single game.">いま遊べるものも、これから届くものも。どれも「そのゲームでしか味わえない手ざわり」を探しています。</p>
         </div>
         <div class="filters rv" id="filters" aria-label="作品をしぼり込む">
@@ -426,6 +426,13 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--faint)}
 // kind：bg＝横長の絵を敷く／fig＝縦長の絵を右に額で置く／tou＝絵の代わりに灯
 // grp：play いま遊べる／soon もうすぐ／dev 開発中
 var TITLES = [
+  {id:'hyakki', c:'#f6c84a', isNew:true, grp:'play', kind:'bg', bg:'assets/works/h-hyakki.webp', pos:'50% 50%', mpos:'62% 50%', card:'assets/works/c-hyakki.webp',
+   name:'百鬼ぎゅうぎゅう', nameEn:'HYAKKI GYU-GYU', rom:'HYAKKI GYUGYU',
+   st:'配信中', stEn:'LIVE', live:true, genre:'ひと筆囲いパズル × ローグライト', genreEn:'One-stroke loop puzzle × roguelite',
+   catch:'しめ縄で、ぐるっと囲え。詰めすぎると、ぶちっ。', catchEn:'Loop them in with a sacred rope. Cram in too many — snap.',
+   desc:'境内にあふれる まんまる妖怪を、指で引いたしめ縄で囲って封じる。ひと晩60秒、連鎖コンボとお守りの組み合わせで、満月の夜を越えていく。',
+   descEn:'Draw a sacred rope around round little yokai to seal them away. Sixty seconds a night — chain combos and charm builds carry you to the full moon.',
+   plat:['スマホ','PC','ブラウザ','無料'], platEn:['Mobile','PC','Browser','Free'], href:'https://hyakki.legendcog.com/intro', ext:true, cta:'紹介ページを見る', ctaEn:'See the intro page'},
   {id:'astral', c:'#6fc8ff', isNew:true, grp:'dev', kind:'bg', bg:'assets/works/h-astral.webp?v=2', pos:'10% 50%', mpos:'72% 50%', card:'assets/works/c-astral.webp?v=2',
    name:'ASTRAL SATELLITE', nameEn:'ASTRAL SATELLITE', rom:'ASTRAL SATELLITE',
    st:'開発中', stEn:'IN DEV', genre:'宇宙サバイバルクラフト', genreEn:'Space survival craft',
@@ -484,6 +491,7 @@ var TITLES = [
    plat:['3D','アクションRPG'], platEn:['3D','Action RPG'], cta:'続報をお待ちください', ctaEn:'Stay tuned'}
 ];
 var NEWS = [
+  {d:'2026.12.06', cat:'work', b:'新作「百鬼ぎゅうぎゅう」を公開しました。', bEn:'New title: HYAKKI GYU-GYU is now playable.', s:'しめ縄で妖怪を囲って封じる、ひと筆囲いパズル×ローグライト。ブラウザで無料で遊べます。', sEn:'Loop yokai in with a sacred rope — a one-stroke loop puzzle roguelite. Free in your browser.'},
   {d:'2026.11.25', cat:'work', b:'新作「ASTRAL SATELLITE」を開発中。紹介ページを公開しました。', bEn:'New title in development: ASTRAL SATELLITE. The intro page is up.', s:'自分の艦で星々の奥へ渡っていく、宇宙サバイバルクラフト。続報をお待ちください。', sEn:'A space survival craft game: take your own ship deep into the stars. Stay tuned.'},
   {d:'2026.11.16', cat:'work', b:'学園ミステリー「十七時の残響」を公開しました。', bEn:'AN ECHO AT SEVENTEEN, a school mystery, is now playable.', s:'ブラウザで無料で遊べます。スマホはホーム画面に追加して、アプリのように。', sEn:'Free in your browser. On phones, add it to your home screen and play it like an app.'},
   {d:'2026.11.03', cat:'work', b:'新作「てのひら系譜」を開発中。', bEn:'New title in development: TENOHIRA KEIFU.', s:'実際の時間で育てる育成RPG。続報をお待ちください。', sEn:'A real-time life RPG. Stay tuned.'},
