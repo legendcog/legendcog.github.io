@@ -214,6 +214,12 @@ a.card:hover .go svg{transform:translateX(4px)}
 .news .txt{font-size:14.5px;min-width:0}
 .news .txt b{font-weight:700}
 .news .txt span{color:var(--muted);font-size:13.5px}
+.news li.old{display:none}
+.news ol.open li.old{display:grid}
+.news-more{display:flex;justify-content:center;margin-top:22px}
+.news-more button{cursor:pointer;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13.5px;font-weight:700;color:var(--muted);transition:.2s;white-space:nowrap}
+.news-more button:hover{color:var(--fg);border-color:rgba(236,191,110,.5)}
+.news-more[hidden]{display:none}
 
 /* ── スタジオ ── */
 .studio{background:radial-gradient(60% 70% at 100% 30%,rgba(141,124,255,.08),transparent 70%),radial-gradient(50% 60% at 0% 55%,rgba(236,191,110,.06),transparent 70%)}
@@ -369,6 +375,7 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--faint)}
         </div>
       </div>
       <ol class="rv" id="newsList"></ol>
+      <div class="news-more" id="newsMore" hidden><button type="button" id="newsMoreBtn" aria-controls="newsList" aria-expanded="false"></button></div>
     </div>
   </section>
 
@@ -616,13 +623,24 @@ function bindFilter(boxId, fn){
 bindFilter('filters', function(f){ filt = f; renderGrid(); });
 
 // ── ニュース ──
-var nf = 'all';
+var nf = 'all', NEWS_SHOW = 5, newsOpen = false;
 function renderNews(){
-  document.getElementById('newsList').innerHTML = NEWS.filter(function(n){ return nf==='all' || n.cat===nf; }).map(function(n){
-    return '<li><time>'+n.d+'</time><span class="cat c-'+n.cat+'">'+CAT[n.cat][lang==='en'?1:0]+'</span><span class="txt"><b>'+esc(t(n,'b'))+'</b> <span>'+esc(t(n,'s'))+'</span></span></li>';
+  var list = NEWS.filter(function(n){ return nf==='all' || n.cat===nf; });
+  var ol = document.getElementById('newsList');
+  ol.innerHTML = list.map(function(n, i){
+    return '<li'+(i>=NEWS_SHOW?' class="old"':'')+'><time>'+n.d+'</time><span class="cat c-'+n.cat+'">'+CAT[n.cat][lang==='en'?1:0]+'</span><span class="txt"><b>'+esc(t(n,'b'))+'</b> <span>'+esc(t(n,'s'))+'</span></span></li>';
   }).join('');
+  var rest = list.length - NEWS_SHOW, more = document.getElementById('newsMore'), btn = document.getElementById('newsMoreBtn');
+  more.hidden = rest <= 0;
+  ol.classList.toggle('open', newsOpen && rest > 0);
+  btn.setAttribute('aria-expanded', newsOpen && rest > 0);
+  btn.textContent = newsOpen ? (lang==='en' ? 'Show less' : '閉じる') : (lang==='en' ? 'Show older news ('+rest+' more)' : '過去のニュースを見る（あと'+rest+'件）');
 }
-bindFilter('nFilters', function(f){ nf = f; renderNews(); });
+document.getElementById('newsMoreBtn').addEventListener('click', function(){
+  newsOpen = !newsOpen; renderNews();
+  if (!newsOpen) document.getElementById('news').scrollIntoView({behavior:'smooth', block:'start'});
+});
+bindFilter('nFilters', function(f){ nf = f; newsOpen = false; renderNews(); });
 
 // ── 流れる帯 ──
 (function(){
