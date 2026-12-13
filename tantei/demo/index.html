@@ -2,113 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>探偵は二度読む　体験版</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Share+Tech+Mono&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/book.css?v=3.43">
-<style>.t-trial{display:inline-block;margin:4px 0 6px;padding:2px 16px;border:2px solid currentColor;font:800 22px var(--min);letter-spacing:.3em;color:#c3271b;background:rgba(255,255,255,.6)}#endBox.trial .e-note span{display:block}</style>
+<title>探偵は二度読む</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tantei.legendcog.com/demo/">
+<meta http-equiv="refresh" content="0; url=https://tantei.legendcog.com/demo/">
+<script>location.replace("https://tantei.legendcog.com/demo/" + location.hash);</script>
 </head>
 <body>
-<div id="app">
-  <!-- 図版（場面の絵）。紙のページの上に、ひとまわり小さく置く -->
-  <div id="plate">
-    <div id="stage">
-      <div id="bgA" class="bg"></div>
-      <div id="bgB" class="bg"></div>
-      <div id="rain"></div>
-      <div id="chars"></div>
-      <div id="hs"></div>
-      <div id="sprite"><img id="spriteImg" alt=""></div>
-      <div id="cast"></div>
-      <div id="vignette"></div>
-    </div>
-  </div>
-
-  <!-- 探索のときに出るもの：場所の名（左の余白に縦書き）・いますること・夜の進み・印の形のボタン -->
-  <div id="hud" class="off">
-    <div id="locPlate"><span id="locSub"></span><b id="locName"></b></div>
-    <div id="objective"><i>いま</i><span id="objText"></span></div>
-    <div id="clock"><em id="wristIdle" title="手首のバンド"></em><div id="nightLine"><u></u></div><b id="clockNow"></b><span id="clockLeft"></span></div>
-    <div id="hudBtns">
-      <button id="btnNote" class="hb" title="事件簿"><span>事件簿</span><em id="noteNew"></em></button>
-      <button id="btnHint" class="hb" title="風花に相談する"><span>相談</span><em></em></button>
-      <button id="btnLog" class="hb" title="読み返す"><span>履歴</span></button>
-      <button id="btnSlot" class="hb" title="記録する・記録を読む"><span>記録</span></button>
-      <button id="btnSet" class="hb" title="設定"><span>設定</span></button>
-      <button id="btnQuit" class="hb quit" title="記録して、ゲームを終了する"><span>終了</span></button>
-    </div>
-  </div>
-  <div id="runHead"></div>
-  <div id="life"></div>
-  <div id="bpm"><i></i><b>72</b><span>bpm</span><em></em></div>
-
-  <!-- 行動（左の余白の下に、縦書きで並ぶ） -->
-  <div id="actions" class="off">
-    <button id="actGather" class="act gather"><b>皆を集める</b></button>
-    <button id="actTalk" class="act"><b>話す</b></button>
-    <button id="actPresent" class="act"><b>示す</b></button>
-    <button id="actMove" class="act"><b>移動</b></button>
-  </div>
-  <div id="idleTip" class="off"></div>
-
-  <!-- 本文（会話）。紙の帯。左の黒い札に、話している人の名が縦に入る -->
-  <div id="dlg">
-    <div id="wrist"><svg viewBox="0 0 1280 40" preserveAspectRatio="none"><path id="wristPath" d="M0 20H1280"/></svg><b id="wristNum"></b></div>
-    <div id="namePlate"><span id="nameText"></span></div>
-    <div id="dlgText"></div>
-    <div id="dlgNext"></div>
-    <div id="pickTip">波線の言葉を押して、確かめる</div>
-    <div id="dlgTools">
-      <button id="btnSkip">早送り</button>
-      <button id="btnDlgLog">履歴</button>
-      <button id="btnDlgSave" title="記録する・記録を読む">記録・読む</button>
-      <button id="btnDlgQuit" title="記録して、ゲームを終了する">終了</button>
-    </div>
-  </div>
-  <div id="menu"></div>
-  <div id="choices"></div>
-
-  <!-- 重ねる画面 -->
-  <div id="mapOv" class="ov"></div>
-  <div id="noteOv" class="ov"></div>
-  <div id="docOv" class="ov"></div>
-  <div id="accuseOv" class="ov"></div>
-  <div id="logOv" class="ov"></div>
-  <div id="setOv" class="ov"></div>
-  <div id="nameOv" class="ov"></div>
-  <div id="reconOv" class="ov"></div>
-  <div id="slotOv" class="ov"></div>
-  <div id="fx"></div>
-  <div id="flash"></div>
-  <div id="toast"></div>
-  <div id="saved"></div>
-
-  <!-- 表紙 -->
-  <div id="title">
-    <div id="titleBg"></div>
-    <div id="titleRain"></div>
-    <svg id="titlePulse" viewBox="0 0 1280 120" preserveAspectRatio="none"><path d="M0 60H470l10-6 9 6h26l7 5 9-52 11 86 8-39h30l12-12 13 12H1280"/></svg>
-    <div id="titleBox">
-      <h1>探偵は二度読む</h1><p class="t-trial">体験版</p>
-      <p class="t-copy">犯人当てゲームは、拍手で終わるはずだった。</p>
-      <div id="titleBtns">
-        <button id="tNew"><span>はじめから</span></button>
-        <button id="tCont"><span>つづきから</span></button>
-        <button id="tEcho" hidden><span>幕が上がるまえに</span></button>
-        <button id="tQuit"><span>終了</span></button>
-      </div>
-      <button id="tSound">音：オフ</button>
-      <div class="t-ver" id="tVer"></div>
-    </div>
-  </div>
-  <div id="ending" class="ov"></div>
-  <div id="quitOv"><p id="quitMsg">本を閉じました。<br>この画面（タブ）を閉じてください。</p><button id="quitBack">表紙へもどる</button></div>
-</div>
-<script src="js/trial_data.js?v=3.43"></script>
-<script src="js/sprites.js?v=3.43"></script>
-<script src="js/audio.js?v=3.43"></script>
-<script src="js/engine.js?v=3.43"></script>
+<p>探偵は二度読む のページは、新しい住所に移りました。<br><a href="https://tantei.legendcog.com/demo/">https://tantei.legendcog.com/demo/</a></p>
 </body>
 </html>
