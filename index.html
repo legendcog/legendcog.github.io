@@ -433,6 +433,13 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--faint)}
 // kind：bg＝横長の絵を敷く／fig＝縦長の絵を右に額で置く／tou＝絵の代わりに灯
 // grp：play いま遊べる／soon もうすぐ／dev 開発中
 var TITLES = [
+  {id:'tantei', c:'#e0412f', isNew:true, grp:'play', kind:'bg', bg:'assets/works/h-tantei.webp', pos:'40% 50%', mpos:'34% 50%', card:'assets/works/c-tantei.webp',
+   name:'探偵は二度読む', nameEn:'THE DETECTIVE READS TWICE', rom:'TANTEI WA NIDO YOMU',
+   st:'体験版配信中', stEn:'DEMO AVAILABLE', live:true, genre:'推理アドベンチャー', genreEn:'Mystery adventure',
+   catch:'犯人当てゲームは、拍手で終わるはずだった。', catchEn:'The murder-mystery game was supposed to end in applause.',
+   desc:'雪に閉ざされた山荘で、犯人当てゲームの死体役が、本当に死んでいた。警察が着く朝までに、手がかりを結んで、この夜を読み直す推理アドベンチャー。冒頭は体験版で無料で遊べます。',
+   descEn:'At a snowbound lodge, the actor playing the corpse in a murder-mystery game is truly dead. Link the clues and reread the night before the police arrive at dawn. The opening is free to play in the demo.',
+   plat:['スマホ','PC','ブラウザ','無料'], platEn:['Mobile','PC','Browser','Free'], href:'tantei/', cta:'紹介ページを見る', ctaEn:'See the intro page'},
   {id:'hyakki', c:'#f6c84a', isNew:true, grp:'play', kind:'bg', bg:'assets/works/h-hyakki.webp', pos:'50% 50%', mpos:'86% 50%', card:'assets/works/c-hyakki.webp',
    name:'百鬼ぎゅうぎゅう', nameEn:'HYAKKI GYU-GYU', rom:'HYAKKI GYUGYU',
    st:'配信中', stEn:'LIVE', live:true, genre:'ひと筆囲いパズル × ローグライト', genreEn:'One-stroke loop puzzle × roguelite',
@@ -498,6 +505,7 @@ var TITLES = [
    plat:['3D','アクションRPG'], platEn:['3D','Action RPG'], cta:'続報をお待ちください', ctaEn:'Stay tuned'}
 ];
 var NEWS = [
+  {d:'2026.12.13', cat:'work', b:'推理アドベンチャー「探偵は二度読む」の体験版を公開しました。', bEn:'THE DETECTIVE READS TWICE, a mystery adventure: the free demo is now playable.', s:'雪の山荘で、犯人当てゲームの死体役が本当に死んでいた夜。冒頭をブラウザで無料で遊べます。', sEn:'A snowbound lodge, and a murder-mystery game whose corpse is truly dead. Play the opening free in your browser.'},
   {d:'2026.12.12', cat:'up', b:'ASTRAL SATELLITE のバージョンが 3.10 から 3.19 になりました。', bEn:'ASTRAL SATELLITE updated from Ver 3.10 to Ver 3.19.', s:'', sEn:''},
   {d:'2026.12.11', cat:'up', b:'ASTRAL SATELLITE のバージョンが 3.07 から 3.10 になりました。', bEn:'ASTRAL SATELLITE updated from Ver 3.07 to Ver 3.10.', s:'', sEn:''},
   {d:'2026.12.10', cat:'up', b:'ASTRAL SATELLITE のバージョンが 3.02 から 3.07 になりました。', bEn:'ASTRAL SATELLITE updated from Ver 3.02 to Ver 3.07.', s:'', sEn:''},

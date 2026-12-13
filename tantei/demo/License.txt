@@ -1,0 +1,35 @@
+『探偵は二度読む』体験版　音楽のクレジット
+
+■ 音楽
+音楽提供： なぐもりずの音楽室
+Website: https://nagumorizu.com/
+YouTube: https://www.youtube.com/@nagumorizu
+※下の曲の著作権は、作曲者の南雲 莉翠(nagumorizu)に帰属します。
+※本利用は「なぐもりずの音楽室」利用規約(https://nagumorizu.com/tos/)に基づき行われています。
+
+使っている曲（くり返しのために長さを切っています）：
+  daily.mp3 … 星月夜の誓い
+  think.mp3 … 月影回廊
+
+推理のページの曲：
+  deduce.mp3 … ミステリー疑惑8（Springin'〈スプリンギン〉の素材）
+
+死体が見つかって、みんなが話す場面の曲：
+  uneasy.mp3 … UneasinesS（作曲：hitoshi）
+  音楽提供： Senses Circuit
+  Website: https://www.senses-circuit.com/
+  ※楽曲の著作権は、作曲者に帰属します。
+
+緊張する場面の曲：
+  tense.mp3 … Ghost Processional
+  Ghost Processional Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  ※くり返しのために、曲の終わりの短い一節を切り、終わりを弱めています。
+■ 効果音
+効果音は、すべてプログラムでその場で合成しています（録音された素材は使っていません）。
+
+■ おねがい
+本ゲーム（体験版）にふくまれる音楽のファイルは、権利者のものです。
+ファイルを取り出しての二次配布、無断での利用は禁止されています。
+使いたい場合は、上の配布元のサイトから、利用規約にしたがって入手してください。
