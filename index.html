@@ -272,6 +272,8 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--faint)}
 @media (max-width:760px){
   .hero{height:100svh;min-height:600px;max-height:860px}
   .s-bg img{object-position:var(--mpos,var(--pos,50% 50%))}
+  /* 横長の艦がスマホでも切れないよう、スマホ用の絵を上に置いて下をぼかす */
+  #sl-astral .s-bg img{height:calc(87vw + 44px);object-position:50% 100%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
   .s-fig{inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none;transform:none}
   .s-fig::after{display:none}
   .s-fig img{object-position:var(--mpos,50% 30%)}
@@ -430,7 +432,7 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--faint)}
 (function(){
 "use strict";
 // ── 作品（スライド・一覧・お問い合わせのリンクは、すべてここから作る）──
-// kind：bg＝横長の絵を敷く／fig＝縦長の絵を右に額で置く／tou＝絵の代わりに灯
+// kind：bg＝横長の絵を敷く（mbg があればスマホではその絵）／fig＝縦長の絵を右に額で置く／tou＝絵の代わりに灯
 // grp：play いま遊べる／soon もうすぐ／dev 開発中
 var TITLES = [
   {id:'tantei', c:'#e0412f', isNew:true, grp:'play', kind:'bg', bg:'assets/works/h-tantei.webp', pos:'40% 50%', mpos:'34% 50%', card:'assets/works/c-tantei.webp',
@@ -447,12 +449,12 @@ var TITLES = [
    desc:'境内にあふれる まんまる妖怪を、指で引いたしめ縄で囲って封じる。ひと晩60秒、連鎖コンボとお守りの組み合わせで、満月の夜を越えていく。',
    descEn:'Draw a sacred rope around round little yokai to seal them away. Sixty seconds a night — chain combos and charm builds carry you to the full moon.',
    plat:['スマホ','PC','ブラウザ','無料'], platEn:['Mobile','PC','Browser','Free'], href:'https://hyakki.legendcog.com/intro', ext:true, cta:'紹介ページを見る', ctaEn:'See the intro page'},
-  {id:'astral', c:'#6fc8ff', isNew:true, grp:'play', kind:'bg', bg:'assets/works/h-astral.webp?v=3', pos:'10% 50%', mpos:'72% 50%', card:'assets/works/c-astral.webp?v=3',
+  {id:'astral', c:'#6fc8ff', isNew:true, grp:'play', kind:'bg', bg:'assets/works/h-astral.webp?v=4', mbg:'assets/works/m-astral.webp?v=4', pos:'100% 50%', card:'assets/works/c-astral.webp?v=4',
    name:'ASTRAL SATELLITE', nameEn:'ASTRAL SATELLITE', rom:'ASTRAL SATELLITE',
    st:'体験版配信中', stEn:'DEMO AVAILABLE', live:true, genre:'宇宙サバイバルクラフト', genreEn:'Space survival craft',
-   catch:'一隻の艦で、星々の奥へ。', catchEn:'One ship. Into the depths of the stars.',
-   desc:'自分の艦を手に入れて戦い、掘り、作り、建てながら、星々の奥へ渡っていく。宇宙サバイバルクラフト。序章は体験版で無料で遊べます。',
-   descEn:'Get your own ship. Fight, mine, craft and build as you voyage deeper into the stars. A space survival craft game. The prologue is free to play in the demo.',
+   catch:'その先の星へ、一隻で。', catchEn:'One ship, to the stars beyond.',
+   desc:'一隻の艦を預かり、戦い、掘り、作り、建てながら、50の星系を渡っていく宇宙サバイバルクラフト。39隻の艦と、70話を超えるメインストーリー。序章は体験版で、無料で遊べます。',
+   descEn:'Take command of a single ship. Fight, mine, craft and build your way across 50 star systems, with 39 ships and a main story of more than 70 episodes. The prologue is free to play in the demo.',
    plat:['スマホ','PC','ブラウザ','無料'], platEn:['Mobile','PC','Browser','Free'], href:'https://astral.legendcog.com/intro', ext:true, cta:'紹介ページを見る', ctaEn:'See the intro page'},
   {id:'zankyo', c:'#ff7a3c', isNew:true, grp:'play', kind:'bg', bg:'assets/works/h-zankyo.webp', pos:'50% 40%', mpos:'66% 40%', card:'assets/works/c-zankyo.webp',
    name:'十七時の残響', nameEn:'AN ECHO AT SEVENTEEN', rom:'JUSHICHIJI NO ZANKYO',
@@ -555,7 +557,7 @@ function renderHero(){
   var s = '', b = '';
   TITLES.forEach(function(o,i){
     var art;
-    if (o.kind==='bg') art = '<div class="s-bg"><img src="'+o.bg+'" alt="" '+(i?'loading="lazy"':'fetchpriority="high"')+'></div>';
+    if (o.kind==='bg') art = '<div class="s-bg"><picture>'+(o.mbg?'<source media="(max-width:760px)" srcset="'+o.mbg+'">':'')+'<img src="'+o.bg+'" alt="" '+(i?'loading="lazy"':'fetchpriority="high"')+'></picture></div>';
     else if (o.kind==='fig') art = (o.bgcss ? '<div class="'+o.bgcss+'"></div>' : '<div class="s-bg blur"><img src="'+o.fig+'" alt="" '+(i?'loading="lazy"':'')+'></div>')
       + '<div class="s-fig" style="--ar:'+o.ar+'"><img src="'+o.fig+'" alt="'+esc(t(o,'name'))+' のイラスト" '+(i?'loading="lazy"':'fetchpriority="high"')+'></div>';
     else art = '<div class="tou-bg"><div class="num">XIII</div><span class="flame"></span></div>';
