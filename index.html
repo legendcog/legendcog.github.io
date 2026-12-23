@@ -259,6 +259,8 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--faint)}
 .rv{opacity:0;transform:translateY(24px)}
 .rv.in{opacity:1;transform:none;transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 
+/* パソコンは番号の札が二段になるので、ボタンとの間を空ける */
+@media (min-width:1021px){.s-copy{bottom:clamp(164px,27svh,178px)}}
 @media (max-width:1020px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:12px}
