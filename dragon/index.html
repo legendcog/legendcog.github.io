@@ -4,242 +4,616 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>空飛ぶ竜と冒険者 — LEGENDCOG</title>
-<meta name="description" content="2d6のダイス判定で進むテキストRPG『空飛ぶ竜と冒険者』。通し約8時間、本編だけで約28万字。終わりはひとつではない。Steam（Windows）で2027年3月2日発売予定、体験版あり。LEGENDCOG 制作。">
+<meta name="description" content="落ちてくる魔女を、よけられるか。2d6 を振って進む、約8時間のテキストRPG『空飛ぶ竜と冒険者』。選んだことは、静かに数えられている。Steam（Windows）で2027年3月2日発売予定、体験版あり。LEGENDCOG 制作。">
+<link rel="canonical" href="https://legendcog.com/dragon/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LEGENDCOG">
-<meta property="og:title" content="空飛ぶ竜と冒険者 — 2d6を振る、約8時間の物語">
-<meta property="og:description" content="2d6のダイス判定で進むテキストRPG。通し約8時間、本編だけで約28万字。選んだことは、静かに数えられている。Steam で2027年3月2日発売予定。">
+<meta property="og:title" content="空飛ぶ竜と冒険者 — 2d6 を振る、約8時間の冒険">
+<meta property="og:description" content="町の誰もが「風車の軸だ」と言う、遠くて低い唸り。その正体を、賽を振って確かめにいく。2027年3月2日、Steam で発売予定。体験版あり。">
 <meta property="og:url" content="https://legendcog.com/dragon/">
-<meta property="og:image" content="https://legendcog.com/assets/dragon/capsule.jpg">
-<meta property="og:image:width" content="1232">
-<meta property="og:image:height" content="706">
+<meta property="og:image" content="https://legendcog.com/assets/dragon/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="空飛ぶ竜と冒険者 — 2d6を振る、約8時間の物語">
-<meta name="twitter:description" content="2d6のダイス判定で進むテキストRPG。通し約8時間、本編だけで約28万字。終わりはひとつではない。">
-<meta name="twitter:image" content="https://legendcog.com/assets/dragon/capsule.jpg">
-<meta name="theme-color" content="#0b0a0f">
+<meta name="twitter:title" content="空飛ぶ竜と冒険者 — 2d6 を振る、約8時間の冒険">
+<meta name="twitter:description" content="落ちてくる魔女を、よけられるか。ページの上で、最初の判定を振れます。">
+<meta name="twitter:image" content="https://legendcog.com/assets/dragon/ogp.jpg">
+<meta name="theme-color" content="#0a0810">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180.png">
+<link rel="preload" as="image" href="../assets/dragon/sky.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* ──────────────────────────────────────────────────────────────
-   空飛ぶ竜と冒険者 — 紹介ページ（LEGENDCOG 公式サイトの1ページ）
-   文章は Steam 向けに用意した紹介文（体験版で遊べる範囲まで。ネタバレなし）を流用。
-   体験版だけここから配る（ファイルは GitHub のリリースに置く。100MB を超えるのでサイトには置けない）。
-   本体の購入は Steam のストアページ公開後にリンクを足す。
-   表示とボタンの回数は SIDERA VEIL のサーバーが数える（server/sitestats.py。運営画面はこのフォルダの admin.html）。
+   空飛ぶ竜と冒険者 — 紹介ページ（2026-12-26 作り直し）
+   ・「」の台詞と、判定の結果の文は、体験版の台本に在る文をそのまま使う。
+     仔竜・終盤の話は書かない（ネタバレの線：体験版で読める所まで）。
+   ・ページの上の判定は、ゲーム本体と同じ規則（2d6＋敏捷2＋盗賊1 ≧ 目標値8、
+     六のゾロ目は必ず成功・一のゾロ目は必ず失敗、慎重 −2／賭け +2）。
+   ・絵と動画の作り直しは TRPG開発/04_生成/紹介ページの素材を作る.py。
+   ・体験版の zip は GitHub のリリースに置く（100MB を超えるため）。
+   ・表示とボタンの回数は SIDERA VEIL のサーバーが数える（運営画面は admin.html）。
    ────────────────────────────────────────────────────────────── */
 :root{
-  color-scheme: dark;
-  --bg:#0b0a0f; --bg-2:#131118; --bg-3:#1b1823;
-  --fg:#efe9df; --muted:#a79f91; --faint:#6f685d;
-  --line:rgba(239,233,223,.12);
-  --ember:#e8a24c; --ember-soft:#f5cf96; --sky:#8fd0ea;
+  color-scheme:dark;
+  --ink:#0a0810; --ink2:#120e19; --ink3:#1b1524;
+  --fg:#f3ecdf; --dim:#b3a895; --faint:#7d7363;
+  --line:rgba(236,205,150,.18);
+  --gold:#f0c078; --gold2:#ffe9c2; --ember:#ff8a3c; --jade:#8fdcb0; --blood:#ff7a6b;
   --disp:"Cinzel",serif;
   --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
-  --maxw:980px;
+  --pad:clamp(20px,5vw,64px);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--ink);color:var(--fg);font-family:var(--body);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,canvas{display:block;max-width:100%}
+img{height:auto}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(18px,5vw,48px)}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:600;letter-spacing:.4em;text-transform:uppercase;font-size:clamp(10.5px,1.4vw,12.5px);color:var(--ember);margin:0}
-.eyebrow::before{content:"";width:24px;height:1px;background:linear-gradient(90deg,transparent,var(--ember));flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{line-height:1.35;font-weight:800;font-family:var(--serif)}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:4px}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+.nb{display:inline-block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gold{background:linear-gradient(180deg,#fff6e0 10%,#ffe0a8 45%,#dc9a4c 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* ナビ */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(to bottom,rgba(11,10,15,.92),rgba(11,10,15,.5) 70%,transparent);backdrop-filter:blur(8px)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;letter-spacing:.14em;font-size:15px}
-.brand img{width:24px;height:24px;object-fit:contain}
-.brand b em{font-style:normal;color:var(--ember-soft)}
-.back{font-size:13px;color:var(--muted);letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:8px 16px;transition:.2s}
-.back:hover{color:var(--fg);border-color:var(--ember)}
+/* 押すところ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:12px 30px;border-radius:4px;font-weight:700;font-size:16px;letter-spacing:.06em;line-height:1.4;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn small{font-weight:500;font-size:12px;opacity:.8}
+.btn-main{color:#241503;background:linear-gradient(180deg,#ffe6b4,#f0b765 60%,#d8903e);box-shadow:0 0 0 1px #ffe9c2 inset,0 10px 34px rgba(255,150,50,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff3da inset,0 16px 44px rgba(255,150,50,.5)}
+.btn-line{border:1px solid rgba(255,233,194,.6);background:rgba(10,8,16,.55)}
+.btn-line:hover{background:rgba(10,8,16,.8);border-color:var(--gold2);transform:translateY(-2px)}
 
-/* ヒーロー：字なしの横長絵の上に題名ロゴ */
-.hero{position:relative;min-height:clamp(420px,62vh,640px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,10,15,.35),rgba(11,10,15,.15) 40%,var(--bg) 100%)}
-.hero-in{padding:120px 0 36px;width:100%}
-.hero .logo{width:min(560px,80vw);height:auto;margin-bottom:18px;filter:drop-shadow(0 8px 28px rgba(0,0,0,.6))}
-.hero .copy{font-family:var(--serif);font-weight:700;font-size:clamp(18px,3.4vw,27px);letter-spacing:.04em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7);max-width:26em}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.tag{font-family:var(--disp);font-size:10.5px;letter-spacing:.16em;padding:6px 13px;border-radius:999px;border:1px solid rgba(245,207,150,.5);color:var(--ember-soft);background:rgba(11,10,15,.55)}
-.tag.sky{border-color:rgba(143,208,234,.5);color:var(--sky)}
+/* 上の帯 */
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding-top:env(safe-area-inset-top,0);transition:background .3s,box-shadow .3s}
+.nav.on{background:rgba(10,8,16,.97);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;letter-spacing:.14em;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.brand img{width:26px;height:26px;object-fit:contain}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:13.5px;letter-spacing:.08em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.nav ul a{padding:10px 0;border-bottom:1px solid transparent}
+.nav ul a:hover{border-color:var(--gold)}
+.nav .get{font-size:13px;font-weight:700;padding:9px 18px;border-radius:4px;background:var(--gold);color:#241503;white-space:nowrap}
+.nav .get:hover{background:var(--gold2)}
+@media(max-width:860px){.nav ul{display:none}}
 
-/* 本文 */
-section{padding-block:clamp(44px,7vw,72px)}
-section + section{border-top:1px solid var(--line)}
-.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(22px,4vw,34px)}
-.sec-head h2{font-family:var(--serif);font-weight:800;font-size:clamp(22px,4vw,32px);letter-spacing:.04em}
-.lead{font-family:var(--serif);font-size:clamp(15.5px,2.1vw,18px);line-height:2.1;color:var(--fg);max-width:40em}
-.lead p{margin:0 0 1.2em}
-.lead q{quotes:"「" "」";color:var(--ember-soft)}
-.prose p{margin:0 0 1.1em;color:var(--fg);max-width:42em}
-.prose .note{color:var(--muted);font-size:14px}
-.formula{font-family:var(--serif);font-weight:800;font-size:clamp(17px,3vw,24px);letter-spacing:.05em;color:var(--ember-soft);margin:0 0 18px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--ember);background:var(--bg-2);border-radius:0 12px 12px 0}
-.plays{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.play{background:var(--bg-2);padding:clamp(20px,3vw,28px)}
-.play h3{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:.02em}
-.play h3 small{display:block;font-family:var(--disp);font-size:10px;letter-spacing:.2em;color:var(--ember);margin-bottom:6px}
-.play p{margin:0;color:var(--muted);font-size:13.5px}
-.play b{color:var(--fg)}
+/* はじまりの一枚 */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#c98f7d url(../assets/dragon/sky.webp) center/cover}
+.hero .sky{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;z-index:-4}
+.hero #flight{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(90% 90% at 18% 74%,rgba(16,8,26,.74),rgba(16,8,26,.34) 48%,transparent 72%),
+  linear-gradient(180deg,rgba(10,8,16,.42),transparent 22%,transparent 58%,var(--ink) 100%)}
+.hero-in{padding-block:120px clamp(54px,9vh,104px)}
+.hero h1 img{width:min(760px,92vw);height:auto;margin-left:min(-3.4vw,-14px);margin-left:max(-46px,-5.4vw);filter:drop-shadow(0 6px 26px rgba(20,5,30,.65))}
+.hero .copy{font-family:var(--serif);font-weight:800;font-size:clamp(23px,3.4vw,38px);line-height:1.6;letter-spacing:.05em;margin-top:18px;text-shadow:0 2px 18px rgba(20,5,30,.9),0 0 3px rgba(20,5,30,.7)}
+.hero .date{margin-top:14px;font-size:15px;letter-spacing:.08em;text-shadow:0 1px 10px rgba(20,5,30,1)}
+.hero .date b{font-family:var(--disp);font-size:20px;color:var(--gold2);letter-spacing:.06em;margin-right:6px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 
-/* 画面写真 */
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2);transition:transform .3s,border-color .3s}
-.shot:hover{transform:translateY(-3px);border-color:rgba(232,162,76,.6)}
-.shot img{aspect-ratio:16/9;width:100%;object-fit:cover}
-.shot figcaption{font-size:12.5px;color:var(--muted);padding:9px 12px;letter-spacing:.06em}
-.shot figcaption b{font-family:var(--disp);font-size:10px;letter-spacing:.2em;color:var(--ember);margin-right:8px}
+/* 見出し */
+section{position:relative}
+.sec{padding-block:clamp(76px,11vw,140px)}
+.head{margin-bottom:clamp(28px,5vw,52px)}
+.head h2{font-size:clamp(28px,4.8vw,50px);letter-spacing:.04em}
+.head p{color:var(--dim);margin-top:14px;max-width:38em}
+
+/* 動画 */
+#movie{background:linear-gradient(180deg,var(--ink),#150e1c 60%,var(--ink))}
+#movie .frame{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px var(--line),0 40px 120px rgba(255,140,60,.16)}
+#movie video{width:100%;height:100%;object-fit:cover}
+#movie .play{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:rgba(10,8,16,.28);transition:background .3s,opacity .3s}
+#movie .play:hover{background:rgba(10,8,16,.08)}
+#movie .play span{display:flex;align-items:center;gap:16px;padding:18px 34px 18px 26px;border-radius:999px;background:rgba(10,8,16,.78);border:1px solid var(--gold);font-weight:700;letter-spacing:.1em}
+#movie .play svg{width:30px;height:30px;color:var(--gold)}
+#movie .frame.on .play{opacity:0;pointer-events:none}
+
+/* 謎：縦に長い一枚を下っていく */
+#myth{height:300vh}
+#myth .stay{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;background:#000}
+#myth .pic{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:opacity,transform}
+#myth .stay::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 50%,rgba(4,4,10,.42),rgba(4,4,10,.8))}
+#myth .say{position:absolute;z-index:2;inset-inline:0;text-align:center;padding-inline:var(--pad);font-family:var(--serif);font-weight:700;font-size:clamp(23px,4.2vw,48px);line-height:1.9;letter-spacing:.1em;opacity:0;text-shadow:0 2px 24px #000,0 0 4px #000}
+#myth .say small{display:block;font-size:.5em;font-weight:500;letter-spacing:.12em;color:#ddd3c2}
+
+/* 判定を振る */
+#roll{background:var(--ink) url(../assets/dragon/bg-town.webp) center 30%/cover;overflow:hidden;isolation:isolate}
+#roll::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink) 0,rgba(10,8,16,.55) 20%,rgba(10,8,16,.62) 76%,var(--ink) 100%)}
+#roll .head{position:relative;z-index:2;text-shadow:0 2px 16px var(--ink)}
+#roll .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(20px,4vw,60px);align-items:center}
+#roll .scene{position:relative;align-self:stretch;min-height:420px}
+#roll .witch{position:absolute;left:50%;top:50%;width:min(560px,112%);max-width:none;transform:translate(-50%,-50%) rotate(-3deg);filter:drop-shadow(0 26px 40px rgba(0,0,0,.55));animation:hang 5s ease-in-out infinite alternate}
+@keyframes hang{to{transform:translate(-50%,-54%) rotate(3deg)}}
+#roll .witch.dodge{animation:dodge 1s cubic-bezier(.5,0,.8,.6) forwards}
+#roll .witch.crash{animation:crash .7s cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes dodge{40%{transform:translate(-62%,-40%) rotate(-14deg) scale(1.08)}100%{transform:translate(-190%,60%) rotate(-40deg) scale(.8);opacity:0}}
+@keyframes crash{100%{transform:translate(0%,-30%) rotate(16deg) scale(2);opacity:0}}
+.desk{background:linear-gradient(180deg,#241c16,#17120e);border:1px solid #a47e48;box-shadow:0 0 0 5px #17120e,0 0 0 6px rgba(164,126,72,.5),0 40px 90px rgba(0,0,0,.6);padding:clamp(18px,3vw,30px)}
+.desk-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(164,126,72,.5);padding-bottom:10px}
+.desk-top h3{font-size:23px}
+.desk-top p{text-align:right;font-size:12px;color:var(--dim);line-height:1.2}
+.desk-top b{display:block;font-family:var(--disp);font-size:34px;color:var(--gold);line-height:1.1}
+.desk .how{font-size:13px;color:var(--dim);margin-top:8px}
+.tray{height:190px;margin-top:12px;background:radial-gradient(80% 120% at 40% 20%,#3a2718,#120c08 80%);display:flex;align-items:center;justify-content:center;gap:52px;perspective:900px;overflow:hidden}
+.die{width:74px;height:74px;position:relative;transform-style:preserve-3d;transform:rotateX(-32deg) rotateY(28deg)}
+.die i{position:absolute;inset:0;background:#e9ddc3;border:2px solid #b9a680;border-radius:7px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;backface-visibility:hidden}
+.die i u{width:13px;height:13px;border-radius:50%;background:#2a2320;place-self:center;transition:background .3s,box-shadow .3s}
+.tray.crit u{background:var(--ember);box-shadow:0 0 10px var(--ember)}
+.tray.fumble u{background:#c33a2c;box-shadow:0 0 8px #c33a2c}
+.die .f1{transform:translateZ(37px)}.die .f6{transform:rotateY(180deg) translateZ(37px)}
+.die .f3{transform:rotateY(90deg) translateZ(37px)}.die .f4{transform:rotateY(-90deg) translateZ(37px)}
+.die .f2{transform:rotateX(90deg) translateZ(37px)}.die .f5{transform:rotateX(-90deg) translateZ(37px)}
+.stances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stances button{min-height:62px;padding:8px 4px;border:1px solid #6e5735;background:#2e251d;border-radius:3px;font-weight:700;font-size:15px;line-height:1.35;transition:.2s}
+.stances button small{display:block;font-weight:500;font-size:11px;color:var(--dim)}
+.stances button:hover:not(:disabled){border-color:var(--gold)}
+.stances button[aria-pressed=true]{background:#1f4d45;border-color:var(--jade)}
+.stances button[data-s="2"][aria-pressed=true]{background:#5e4215;border-color:var(--gold)}
+.stances button:disabled{opacity:.4;cursor:not-allowed}
+.odds{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:14px;color:var(--dim)}
+.odds b{font-size:28px;color:var(--c,var(--jade));font-variant-numeric:tabular-nums;line-height:1.2}
+.bar{height:7px;border-radius:4px;background:#4a3a24;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--jade));transition:width .4s,background .4s}
+.go{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.fires{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gold)}
+.fires i{width:13px;height:18px;background:radial-gradient(60% 60% at 50% 70%,#ffe28a,#ff8a3c 60%,#d8431c);border-radius:50% 50% 48% 48%/64% 64% 36% 36%;clip-path:polygon(50% 0,72% 28%,96% 60%,80% 94%,50% 100%,20% 94%,4% 60%,32% 34%);transition:.4s}
+.fires i.off{background:#4a3a2c}
+.out{margin-top:4px;min-height:0}
+.out .sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:var(--dim);font-size:15px}
+.out .sum b{color:var(--fg);font-size:22px}
+.out .verdict{font-family:var(--serif);font-weight:800;font-size:38px;letter-spacing:.3em;line-height:1.5;color:var(--jade);animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(1.7);opacity:0}}
+.out.ng .verdict{color:var(--blood)}.out.cr .verdict{color:var(--gold);letter-spacing:.08em}
+.out .note{font-size:13px;color:var(--gold)}
+.out .tale{margin-top:10px;padding:16px 18px;background:#ecd9b0;color:#2a1f14;font-size:15.5px;line-height:1.95}
+.out .tale b{color:#7a3420}
+.out .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.out .next .btn{min-height:50px;padding:10px 20px;font-size:14.5px;flex:1 1 180px}
+
+/* 出会う人 */
+#cast{padding-block:clamp(70px,9vw,120px) 0}
+.who{display:grid;grid-template-columns:repeat(4,1fr);min-height:640px}
+.who figure{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(14px,2vw,30px) 34px;transition:flex .4s}
+.who figure::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,transparent 0,var(--k) 130%);opacity:.75}
+.who figure::after{content:"";position:absolute;inset:45% 0 0;z-index:-1;background:linear-gradient(180deg,transparent,rgba(10,8,16,.92) 62%)}
+.who figure+figure{border-left:1px solid var(--line)}
+.who img{position:absolute;z-index:-1;left:50%;top:0;width:auto;height:88%;max-width:none;transform:translateX(-50%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.who figure:hover img{transform:translateX(-50%) scale(1.05)}
+.who small{font-size:13px;letter-spacing:.16em;color:var(--gold2)}
+.who h3{font-size:clamp(32px,3.8vw,50px);letter-spacing:.06em;line-height:1.3}
+.who q{quotes:none;font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.8;min-height:5.4em}
+@media(max-width:900px){
+  .who{grid-template-columns:1fr 1fr;min-height:0}
+  .who figure{height:min(120vw,560px);padding-bottom:20px}
+  .who figure:nth-child(3){border-left:0}.who figure:nth-child(n+3){border-top:1px solid var(--line)}
+  .who img{height:82%}.who q{font-size:13.5px;line-height:1.7;min-height:6.8em}
+}
+
+/* 遊びかた */
+.feat{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.feat+.feat{margin-top:clamp(64px,9vw,120px)}
+.feat.flip{grid-template-columns:1fr 1.35fr}
+.feat.flip .pic{order:2}
+.feat .pic{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.55)}
+.feat .pic video,.feat .pic img{width:100%;height:100%;object-fit:cover}
+.feat h3{font-size:clamp(24px,3.2vw,36px);letter-spacing:.04em}
+.feat p{margin-top:16px;color:#d9cfbf}
+.feat p b,.feat li b{color:var(--gold2)}
+.feat ul{list-style:none;margin-top:16px;color:var(--dim);font-size:15px}
+.feat li{padding:7px 0;border-top:1px solid var(--line)}
+
+/* 数えられている */
+#count{min-height:92svh;display:grid;place-items:center;text-align:center;background:radial-gradient(60% 50% at 50% 62%,#2a1409,var(--ink) 75%);overflow:hidden}
+#count h2{font-size:clamp(25px,4.6vw,50px);letter-spacing:.1em;line-height:2}
+#count .lights{display:flex;justify-content:center;gap:clamp(20px,4vw,44px);margin:46px 0 40px}
+#count .lights i{width:30px;height:44px;background:radial-gradient(60% 55% at 50% 72%,#fff0b0,#ff9a3c 55%,#d8431c);clip-path:polygon(50% 0,70% 28%,96% 60%,80% 94%,50% 100%,20% 94%,4% 60%,34% 34%);transition:opacity 1s,transform 1s,filter 1s;animation:lick 1.1s ease-in-out infinite alternate}
+#count .lights i:nth-child(2n){animation-duration:.86s}#count .lights i:nth-child(3n){animation-duration:1.32s}
+@keyframes lick{to{transform:scaleY(1.12) skewX(3deg)}}
+#count .lights i.out{opacity:.16;filter:grayscale(1);transform:scale(.6);animation:none}
+#count p{color:#d9cfbf;max-width:34em;margin-inline:auto}
+
+/* 画面 */
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.shots button{grid-column:span 2;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line);text-align:left}
+.shots button:nth-child(-n+2){grid-column:span 3}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s}
+.shots button:hover img{transform:scale(1.04)}
+.shots span{position:absolute;left:0;bottom:0;padding:5px 14px;background:rgba(10,8,16,.86);font-size:13px;letter-spacing:.08em}
+.shots button:last-child{grid-column:span 2}
+@media(max-width:700px){.shots{grid-template-columns:1fr 1fr}.shots button,.shots button:nth-child(-n+2),.shots button:last-child{grid-column:span 1}.shots button:first-child{grid-column:span 2}}
+dialog{margin:auto;border:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(5,4,8,.92)}
+dialog img{max-width:96vw;max-height:86vh}
+dialog button{display:block;margin:12px auto 0;padding:10px 26px;border:1px solid var(--line);color:var(--fg)}
 
 /* 収録 */
-.spec{width:100%;border-collapse:collapse;font-size:14.5px;max-width:640px}
-.spec th,.spec td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.spec th{width:32%;color:var(--muted);font-weight:500}
-.spec td b{color:var(--ember-soft)}
+.nums{display:flex;flex-wrap:wrap;gap:10px clamp(28px,5vw,66px);align-items:baseline}
+.nums div{white-space:nowrap;font-size:15px;color:var(--dim)}
+.nums b{font-family:var(--serif);font-weight:800;font-size:clamp(44px,6.4vw,78px);line-height:1.2;margin-right:6px}
+.spec{width:100%;border-collapse:collapse;margin-top:44px;font-size:15px}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:14px 0;border-top:1px solid var(--line)}
+.spec th{width:9.5em;font-weight:500;color:var(--dim)}
+@media(max-width:600px){.spec th,.spec td{display:block;width:auto}.spec th{padding-bottom:0}.spec td{border-top:0;padding-top:2px}}
 
-/* 発売 */
-.release{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,var(--bg-2),rgba(232,162,76,.06))}
-.release .date{font-family:var(--disp);font-weight:800;font-size:clamp(24px,5vw,40px);letter-spacing:.06em;color:var(--ember-soft);line-height:1.1}
-.release .date small{display:block;font-size:11px;letter-spacing:.3em;color:var(--ember);margin-bottom:8px}
-.release p{margin:10px 0 0;color:var(--muted);font-size:14px;max-width:46ch}
-.soon{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;border:1px solid rgba(245,207,150,.55);color:var(--ember-soft);font-weight:700;font-size:14px;letter-spacing:.04em;white-space:nowrap;cursor:default}
-.soon svg{width:16px;height:16px}
-
-/* 体験版 */
-.trial{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-bottom:18px;padding:clamp(22px,3.5vw,32px);border:1px solid rgba(143,208,234,.28);border-radius:18px;background:linear-gradient(120deg,rgba(143,208,234,.07),var(--bg-2))}
-.trial h3{font-family:var(--serif);font-weight:800;font-size:clamp(18px,3vw,22px);letter-spacing:.04em;margin-bottom:6px}
-.trial p{margin:0;color:var(--muted);font-size:13.5px;max-width:44ch}
-.dl{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;background:var(--ember);color:#1a1206;font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap;box-shadow:0 8px 26px rgba(232,162,76,.25);transition:transform .2s,filter .2s}
-.dl:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.dl:focus-visible{outline:2px solid var(--ember-soft);outline-offset:3px}
-.dl svg{width:18px;height:18px}
-.dl small{font-weight:500;font-size:12px;opacity:.75}
-
-footer{border-top:1px solid var(--line);padding-block:32px;color:var(--faint);font-size:12.5px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-.foot a{color:var(--muted)}
+/* 体験版と発売 */
+#get{background:#120a14 url(../assets/dragon/sky.webp) center 60%/cover;isolation:isolate;text-align:center}
+#get::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink),rgba(16,8,26,.66) 30%,rgba(16,8,26,.72) 70%,var(--ink))}
+#get .day{font-family:var(--serif);font-weight:800;font-size:clamp(54px,11vw,132px);line-height:1.2;letter-spacing:.02em;filter:drop-shadow(0 4px 22px rgba(20,5,30,.7))}
+#get .where{font-size:clamp(16px,2.2vw,21px);font-weight:700;letter-spacing:.08em;text-shadow:0 1px 10px #100818}
+#get .trial{margin:clamp(34px,5vw,56px) auto 0;max-width:660px}
+#get .trial h3{font-size:clamp(22px,3vw,30px)}
+#get .trial p{margin-top:10px;text-shadow:0 1px 10px #100818}
+#get .trial .btn{margin-top:22px;min-height:66px;font-size:18px}
+#get .trial .tip{font-size:13.5px;color:#d9cfbf}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--dim)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+.foot a{text-decoration:underline;text-underline-offset:4px}
 .foot a:hover{color:var(--fg)}
-@media (max-width:640px){.release{grid-template-columns:1fr}.hero-in{padding-top:96px}.dl{width:100%;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:14px 18px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:960px){
+  #roll .grid{grid-template-columns:1fr}
+  #roll .scene{min-height:min(78vw,430px)}
+  #roll .witch{width:min(88vw,480px)}
+  .feat,.feat.flip{grid-template-columns:1fr}.feat.flip .pic{order:0}
+}
+@media(max-width:640px){
+  .hero::before{background:linear-gradient(180deg,rgba(10,8,16,.4),transparent 18%,transparent 40%,rgba(16,8,26,.66) 66%,var(--ink) 100%)}
+  .cta .btn{width:100%}
+  .go{flex-wrap:wrap}.go .btn{flex:1 1 100%}
+  .tray{height:160px}
+  .stances{gap:6px}.stances button{font-size:13.5px;letter-spacing:-.02em;padding:8px 2px}
+}
+.rise{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rise{opacity:1;transform:none}
+}
 </style>
+<noscript><style>.rise{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-<header class="nav"><div class="wrap nav-in">
-  <a class="brand" href="../" aria-label="LEGENDCOG"><img src="../assets/logo-mark.png" alt="" aria-hidden="true"><b>LEGEND<em>COG</em></b></a>
-  <a class="back" href="../#works">← 作品一覧へ</a>
+<header class="nav" id="nav"><div class="wrap nav-in">
+  <a class="brand" href="../" aria-label="LEGENDCOG の入口へ"><img src="../assets/logo-mark.png" alt="" width="26" height="26">LEGENDCOG</a>
+  <nav aria-label="ページの中"><ul>
+    <li><a href="#movie">動画</a></li><li><a href="#roll">賽を振る</a></li><li><a href="#cast">出会う人</a></li><li><a href="#play">遊びかた</a></li><li><a href="../#works">ほかの作品</a></li>
+  </ul></nav>
+  <a class="get" href="#get">体験版</a>
 </div></header>
 
 <main>
-<section class="hero" style="padding:0">
-  <img class="bg" src="../assets/dragon/hero.jpg" alt="" width="1920" height="620">
+<section class="hero" id="top">
+  <video class="sky" muted loop playsinline preload="none" data-src="../assets/dragon/sky.mp4" poster="../assets/dragon/sky.webp" aria-hidden="true" tabindex="-1"></video>
+  <canvas id="flight" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
-    <p class="eyebrow">Text RPG · Steam · 2027</p>
-    <img class="logo" src="../assets/dragon/logo.png" alt="空飛ぶ竜と冒険者" width="1280" height="285" style="margin-top:14px">
-    <p class="copy">2d6 を振る、約8時間の物語。<br>選んだことは、静かに数えられている。</p>
-    <div class="tags">
-      <span class="tag">2d6 ダイス判定</span><span class="tag">本編 約28万字</span><span class="tag">通し 約8時間</span><span class="tag sky">体験版 約1時間</span><span class="tag sky">Windows / Steam</span>
+    <h1><img src="../assets/dragon/title.webp" alt="空飛ぶ竜と冒険者" width="1600" height="276"></h1>
+    <p class="copy"><span class="nb">2d6 を振る、</span><span class="nb">約8時間の冒険。</span></p>
+    <p class="date"><b>2027.3.2</b>Steam（Windows）で発売予定</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#get">体験版を遊ぶ<small>無料・約1時間</small></a>
+      <a class="btn btn-line" href="#movie" id="toMovie"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>紹介動画を見る</a>
     </div>
   </div>
 </section>
 
-<section id="story"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">はじまり</p><h2>古い地図が一枚。「空飛ぶ竜」の伝承は、本物かもしれない。</h2></div>
-  <div class="lead">
-    <p>故郷を出て、荷馬車に揺られ、歩き続けて──<br>あなたはようやく片田舎のヒナタ町へ着いた。駆け出しの冒険者である。</p>
-    <p>坂を上がりきると、看板が目の高さに来る。<br><q>冒険者ギルド　日輪の翼 ── 依頼と酒と、少しの無茶</q><br>「無茶」の字だけが、他より深く彫ってあった。</p>
-    <p>登録を済ませたその夜、ギルドは半分酒場になる。見習い魔女のルゥが息を切らして現れ、卓の半分を占める古い地図を広げた。描かれているのは森で、真ん中に四角がひとつ。線はどれも薄いのに、四角の縁だけが、なぞられすぎて濃い。</p>
-    <p><q>『空飛ぶ竜』の伝承、知ってる？　風車の森の遺跡に眠ってるって言われてる</q></p>
-    <p>本物かどうかは分からない。古物商の口車かもしれない。それでも朝になれば、あなたは街道へ出ている。</p>
-    <p>──そして、ときどき遠い低い唸りが聞こえる。荷馬車の親父も、ルゥも、「風車の軸だ」と言う。油が切れるとああ鳴るのだ、と。あなたはその音を、いつのまにか数えはじめている。</p>
+<section class="sec" id="movie"><div class="wrap">
+  <h2 class="vh">紹介動画</h2>
+  <div class="frame rise" id="frame">
+    <video id="trailer" src="../assets/dragon/trailer.mp4" poster="../assets/dragon/trailer-poster.webp" preload="none" playsinline width="1280" height="720" aria-label="空飛ぶ竜と冒険者の紹介動画（1分24秒・音あり）"></video>
+    <button class="play" id="play1" aria-label="紹介動画を再生する（音が出ます）"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>音を出して観る　1:24</span></button>
   </div>
 </div></section>
 
-<section id="play"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">遊びかた</p><h2>卓上のRPGの、いちばん手に馴染んだ形を、そのまま画面に。</h2></div>
-  <p class="formula">2d6（六面ダイス2個）＋ 能力修正 ＋ クラスレベル ≧ 目標値</p>
-  <div class="plays">
-    <div class="play"><h3><small>01</small>自分の体を作る</h3><p>種族<b>6</b>・クラス<b>11</b>。育ちの表を振り、生い立ちを引き、経験点を払って技能と能力値を伸ばす。主要技能を積むか、補助で広く取るかは自由。</p></div>
-    <div class="play"><h3><small>02</small>判定の前に、構えを選ぶ</h3><p>慎重に行く（<b>残り火</b>を1使って目標値−2）か、賭けに出る（目標値+2、通れば残り火が1返る）か、そのまま挑むか。残り火は休んでも戻らない。慎重を重ねれば、いつかは賭けるしかなくなる。</p></div>
-    <div class="play"><h3><small>03</small>戦う</h3><p>手札から一手を選ぶ戦闘。魔物<b>24</b>種。会心・消耗点・防護・回避、そして倒れれば<b>傷跡</b>（10種）と<b>変質</b>（9種）が体に残る。</p></div>
-    <div class="play"><h3><small>04</small>稼ぐ</h3><p>章ごとに貼り替わる依頼掲示板。全<b>48</b>本（うち3話構成の続き物が4筋）。一度果たした依頼は戻らず、懐が満ちれば礼金も落ちる。無限に稼げる場所は用意していない。</p></div>
+<section id="myth" aria-label="物語の始まり"><div class="stay">
+  <div class="pic" style="background-image:url(../assets/dragon/bg-night.webp)"></div>
+  <div class="pic" style="background-image:url(../assets/dragon/bg-mural.webp)"></div>
+  <p class="say">遠くで、低い唸りが鳴る。</p>
+  <p class="say">「風車の軸だよ。<br><span class="nb">油が切れると、</span><span class="nb">ああいう音が鳴る」</span><small>荷馬車の親父も、見習い魔女も、同じことを言う。</small></p>
+  <p class="say">「『空飛ぶ竜』の伝承、<span class="nb">知ってる？</span><br><span class="nb">風車の森の遺跡に</span><span class="nb">眠ってるって言われてる」</span><small>卓の上に広げられた、インクの薄れた古い地図が一枚。</small></p>
+</div></section>
+
+<section class="sec" id="roll"><div class="wrap">
+  <div class="head rise">
+    <h2>「──危ないっ、<span class="nb">そこの人、</span><span class="nb">避けて！」</span></h2>
+    <p>箒に乗った魔女が、制御を失って、まっすぐあなたのほうへ滑空してくる。最初の判定です。ここで本当に振れます。</p>
+  </div>
+  <div class="grid">
+    <div class="scene"><img class="witch" id="witch" src="../assets/dragon/ruu-fall.webp" alt="箒から落ちかけている見習い魔女ルゥ" width="1000" height="1000" loading="lazy"></div>
+    <div class="desk" id="desk">
+      <div class="desk-top"><h3>素早くよける</h3><p>目標値<b id="goal">8</b></p></div>
+      <p class="how">2d6 ＋ 敏捷 2 ＋ 盗賊 1 が、目標値に届けば成功</p>
+      <div class="tray" id="tray"><div class="die"></div><div class="die"></div></div>
+      <div id="before">
+        <div class="stances" role="group" aria-label="振る前の構え">
+          <button data-s="0" aria-pressed="false">慎重に行く<small>目標−2・残り火を使う</small></button>
+          <button data-s="1" aria-pressed="true">そのまま挑む<small>補正なし</small></button>
+          <button data-s="2" aria-pressed="false">賭けに出る<small>目標+2・通れば火が戻る</small></button>
+        </div>
+        <div class="odds"><span id="need">2d6 で 5 以上なら成功</span><b id="odds">83%</b></div>
+        <div class="bar"><i id="bar" style="width:83%"></i></div>
+        <div class="go">
+          <div class="fires" id="fires" aria-label="残り火 3">残り火 <i></i><i></i><i></i><i class="off"></i></div>
+          <button class="btn btn-main" id="throw">ダイスを振る</button>
+        </div>
+      </div>
+      <div class="out" id="out" aria-live="polite" hidden></div>
+    </div>
   </div>
 </div></section>
 
-<section id="ending"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">終わりは、ひとつではない</p><h2>この作品は、遊び手の勝ち負けを採点しない。</h2></div>
-  <div class="prose">
-    <p>数えているのは、あなたが選んだこと、選ばなかったこと、そして間に合わなかったことである。</p>
-    <p>何を数えられているのかは、遊んでいるうちに分かる。最後の場面は、その積み重ねの上に立っている。</p>
+<section id="cast"><div class="wrap head rise"><h2>片田舎のギルドで、出会う人</h2></div>
+  <div class="who">
+    <figure style="--k:#3f6fd0"><img src="../assets/dragon/ch-ruu.webp" alt="とんがり帽子の見習い魔女ルゥ" width="1000" height="1000" loading="lazy"><small>見習い魔女</small><h3>ルゥ</h3><q>「その荷物と装備──もしかして、冒険者登録しに来た人？」</q></figure>
+    <figure style="--k:#c2323a"><img src="../assets/dragon/ch-jin.webp" alt="赤い外套の剣士ジン" width="1000" height="1000" loading="lazy"><small>流しの剣士</small><h3>ジン</h3><q>「悪いが、卵は俺が先に見つける」</q></figure>
+    <figure style="--k:#d0662a"><img src="../assets/dragon/ch-gaston.webp" alt="赤ひげの団長ガストン" width="1000" height="1000" loading="lazy"><small>ギルドの団長</small><h3>ガストン</h3><q>「声がでかいのは勘弁しろ、地声だ」</q></figure>
+    <figure style="--k:#3d9a6b"><img src="../assets/dragon/ch-mina.webp" alt="ギルドの受付ミナ" width="1000" height="1000" loading="lazy"><small>ギルドの受付</small><h3>ミナ</h3><q>「この用紙に、あなたのことを書き入れてください」</q></figure>
+  </div>
+</section>
+
+<section class="sec" id="play"><div class="wrap">
+  <div class="head rise"><h2>卓上のRPGの手触りを、<span class="nb">そのまま画面に。</span></h2></div>
+
+  <div class="feat rise">
+    <div class="pic"><video muted loop playsinline preload="none" data-src="../assets/dragon/loop-make.mp4" poster="../assets/dragon/loop-make.webp" aria-label="キャラクターを作る画面"></video></div>
+    <div><h3>生まれは選ぶ。<br>育ちは、賽が決める。</h3>
+      <p>種族<b>6</b>、クラス<b>11</b>。育ちの表を振り、能力値を振り、経験点を払って技能を伸ばします。剣ひとつを極めるか、罠も薬草も少しずつかじるか。組み方は自由です。</p></div>
+  </div>
+  <div class="feat flip rise">
+    <div class="pic"><video muted loop playsinline preload="none" data-src="../assets/dragon/loop-stance.mp4" poster="../assets/dragon/loop-stance.webp" aria-label="判定の画面"></video></div>
+    <div><h3>振る前に、<br>一度だけ迷う。</h3>
+      <p>慎重に行くなら、<b>残り火</b>をひとつ使います。残り火は、休んでも戻りません。慎重を重ねれば、いつかは賭けるしかなくなります。</p></div>
+  </div>
+  <div class="feat rise">
+    <div class="pic"><video muted loop playsinline preload="none" data-src="../assets/dragon/loop-battle.mp4" poster="../assets/dragon/loop-battle.webp" aria-label="戦闘の画面"></video></div>
+    <div><h3>手札から一手。<br>会心は、連鎖する。</h3>
+      <p>剣、銃、魔法、祈り。威力の賽が大きく出れば、もう一度振って上乗せ。続けば続くほど跳ね上がります。</p>
+      <ul><li>魔物は<b>24種</b>。溜めや守りの予告を読んで、受けるか攻めるかを決める</li><li>倒れれば<b>傷跡</b>が体に残る。それも、あなたの旅の一部になる</li></ul></div>
+  </div>
+  <div class="feat flip rise">
+    <div class="pic"><img src="../assets/dragon/shot8.webp" alt="依頼の紙が貼られた掲示板の画面" width="1600" height="900" loading="lazy"></div>
+    <div><h3>依頼と酒と、<br>少しの無茶。</h3>
+      <p>章ごとに貼り替わる依頼は、全部で<b>48本</b>。薬草摘みから魔物退治まで、本編の合間に寄り道できます。果たした依頼は、もう戻りません。どれを取るかも、あなたの選択です。</p></div>
   </div>
 </div></section>
 
-<section id="shots"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">画面</p><h2>遊び手が見る絵と、同じもの。</h2></div>
-  <div class="shots">
-    <figure class="shot" style="margin:0"><img src="../assets/dragon/shot2.jpg" alt="物語の画面" loading="lazy" width="1280" height="720"><figcaption><b>01</b>物語</figcaption></figure>
-    <figure class="shot" style="margin:0"><img src="../assets/dragon/shot3.jpg" alt="判定の画面" loading="lazy" width="1280" height="720"><figcaption><b>02</b>判定</figcaption></figure>
-    <figure class="shot" style="margin:0"><img src="../assets/dragon/shot4.jpg" alt="キャラクター作成の画面" loading="lazy" width="1280" height="720"><figcaption><b>03</b>キャラクター作成</figcaption></figure>
-    <figure class="shot" style="margin:0"><img src="../assets/dragon/shot5.jpg" alt="戦闘の画面" loading="lazy" width="1280" height="720"><figcaption><b>04</b>戦闘</figcaption></figure>
-    <figure class="shot" style="margin:0"><img src="../assets/dragon/shot6.jpg" alt="道具屋の画面" loading="lazy" width="1280" height="720"><figcaption><b>05</b>道具屋</figcaption></figure>
-    <figure class="shot" style="margin:0"><img src="../assets/dragon/shot7.jpg" alt="遊び方の手引きの画面" loading="lazy" width="1280" height="720"><figcaption><b>06</b>手引き</figcaption></figure>
-  </div>
+<section class="sec" id="count"><div class="wrap">
+  <h2 class="rise"><span class="nb">選んだことは、</span><span class="nb">静かに数えられている。</span><br>選ばなかったことも。</h2>
+  <div class="lights" id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="rise">この作品は、遊び手の勝ち負けを採点しません。何を数えられているのかは、遊んでいるうちに分かります。終わりは、ひとつではありません。</p>
 </div></section>
 
-<section id="spec"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">収録</p><h2>数と、体験版の中に実在する文だけで組んである。</h2></div>
+<section class="sec" id="shots"><div class="wrap">
+  <div class="head rise"><h2>ゲームの画面</h2></div>
+  <div class="shots rise">
+    <button data-full="../assets/dragon/shot2.webp"><img src="../assets/dragon/shot2.webp" alt="物語の画面。町に落ちてくる魔女" width="1600" height="900" loading="lazy"><span>物語</span></button>
+    <button data-full="../assets/dragon/shot5.webp"><img src="../assets/dragon/shot5.webp" alt="戦闘の画面。三枚の敵の札と手札" width="1600" height="900" loading="lazy"><span>戦闘</span></button>
+    <button data-full="../assets/dragon/shot3.webp"><img src="../assets/dragon/shot3.webp" alt="判定の画面" width="1600" height="900" loading="lazy"><span>判定</span></button>
+    <button data-full="../assets/dragon/shot4.webp"><img src="../assets/dragon/shot4.webp" alt="冒険者の型を選ぶ画面" width="1600" height="900" loading="lazy"><span>体を作る</span></button>
+    <button data-full="../assets/dragon/shot6.webp"><img src="../assets/dragon/shot6.webp" alt="道具屋の画面" width="1600" height="900" loading="lazy"><span>道具屋</span></button>
+  </div>
+  <dialog id="big" aria-label="大きな画面写真"><img src="" alt=""><button>閉じる</button></dialog>
+</div></section>
+
+<section class="sec" id="spec" style="padding-top:0"><div class="wrap">
+  <h2 class="vh">収録と動作環境</h2>
+  <div class="nums rise">
+    <div>通し約<b class="gold">8</b>時間</div><div>本編約<b class="gold">28</b>万字</div><div>依頼<b class="gold">48</b>本</div><div>魔物<b class="gold">24</b>種</div><div>音楽<b class="gold">23</b>曲</div>
+  </div>
   <table class="spec">
-    <tr><th>台本</th><td><b>70 本</b>（本編だけで 283,439 字。画面に出た本文の実測）</td></tr>
-    <tr><th>通し</th><td><b>約8時間</b>（寄り道を除く。文字送りの速さは三段から選べる）</td></tr>
-    <tr><th>立ち絵／背景</th><td>81 枚 ／ 97 枚</td></tr>
-    <tr><th>魔物／依頼</th><td>24 種 ／ 48 本</td></tr>
-    <tr><th>音楽</th><td>BGM 23 曲 ／ 効果音 17</td></tr>
-    <tr><th>機能</th><td>オート送り・既読スキップ（周回をまたいで残る）・バックログ・文字送りの速さ三段・全画面表示・遊び方の手引き（判定／戦い／消耗点と残り火／背負うもの／育てる）</td></tr>
-    <tr><th>セーブ</th><td>場面の区切りで自動。栞を挟める場所なら手動でも残せる</td></tr>
-    <tr><th>動作環境</th><td>Windows（64bit）。インストール不要、ダウンロードして展開し、実行するだけ</td></tr>
+    <tr><th scope="row">機能</th><td>オート送り、既読スキップ（周回をまたいで残る）、読んだ文の読み返し、文字の速さ三段、全画面、遊び方の手引き</td></tr>
+    <tr><th scope="row">セーブ</th><td>場面の区切りで自動。場面の途中でも、栞を挟める所なら手動で残せる</td></tr>
+    <tr><th scope="row">言語</th><td>日本語、英語</td></tr>
+    <tr><th scope="row">動作環境</th><td>Windows（64bit）。インストール不要</td></tr>
   </table>
 </div></section>
 
-<section id="release"><div class="wrap">
-  <div class="trial" id="trial">
-    <div>
-      <h3>体験版（約1時間）</h3>
-      <p>Windows（64bit）用・v0.967。zip を展開し、中の「空飛ぶ竜と冒険者_v0.967_体験版.exe」を開くだけで遊べます。初めて開くときに Windows の確認が出たら「詳細情報」→「実行」を選んでください。</p>
-    </div>
-    <a class="dl" id="dlTrial" href="https://github.com/legendcog/legendcog.github.io/releases/download/dragon-trial-v0.967/SoraTobuRyu_Trial_v0.967.zip" download>
+<section class="sec" id="get"><div class="wrap">
+  <h2 class="vh">発売日と体験版</h2>
+  <p class="day gold rise">2027.3.2</p>
+  <p class="where rise">Steam（Windows）で発売予定<br>ストアページは準備中です。公開したら、ここに載せます。</p>
+  <div class="trial rise">
+    <h3>その前に、最初の約1時間を。</h3>
+    <p>文章の呼吸と、賽の手触りを、先に確かめてください。</p>
+    <a class="btn btn-main" id="dlTrial" href="https://github.com/legendcog/legendcog.github.io/releases/download/dragon-trial-v0.967/SoraTobuRyu_Trial_v0.967.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
-      体験版をダウンロード <small>zip・約200MB</small>
+      <span>体験版をダウンロード<br><small>無料・Windows・約200MB・v0.967</small></span>
     </a>
-  </div>
-  <div class="release">
-    <div>
-      <div class="date"><small>Release</small>2027.03.02</div>
-      <p>Steam（Windows）で発売予定。約1時間の<b>体験版</b>を用意しています。文章の呼吸と判定の手触りを確かめてから決めてほしい。</p>
-      <p>Steam のストアページは準備中です。公開しだい、ここにリンクを載せます。</p>
-    </div>
-    <span class="soon">Steam — Coming Soon <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <p class="tip">zip を展開して、中の「空飛ぶ竜と冒険者_v0.967_体験版.exe」を開くと始まります。<br>初めて開くときに Windows の確認が出たら、「詳細情報」→「実行」を選んでください。</p>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap foot">
-  <span><a href="../">LEGENDCOG</a> — Independent Game Studio</span>
-  <span>© 2026 LEGENDCOG. All rights reserved.</span>
+  <span><a href="../">LEGENDCOG</a>　© 2026 LEGENDCOG. All rights reserved.</span>
+  <span>動画の音楽：<a href="https://maou.audio/" rel="noopener" target="_blank">魔王魂</a></span>
 </div></footer>
 
 <script>
-// 表示とダウンロードボタンの回数を数える（SIDERA VEIL のサーバーへ。IP アドレスや端末の情報は保存しない）。
-// 運営の端末は ?nocount=1 を一度開くと数えない（?nocount=0 で戻す）。
 (function () {
   'use strict';
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // 上の帯
+  var nav = $('#nav');
+  function top() { nav.classList.toggle('on', scrollY > 40); }
+  addEventListener('scroll', top, { passive: true }); top();
+
+  // 見えたら出す／見えているあいだだけ動かす
+  var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.rise').forEach(function (e) { seen.observe(e); });
+  var movies = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    });
+  }, { rootMargin: '120px' });
+  if (!calm) $$('video[data-src]').forEach(function (v) { movies.observe(v); });
+
+  // 竜：一枚の絵を横の帯に分けて描き、翼を上下させる
+  (function () {
+    var c = $('#flight'), g = c.getContext('2d'), im = new Image(), W, H, dpr, mx = 0, my = 0, ex = 0, ey = 0, t0 = 0, on = true, soft = document.createElement('canvas');
+    im.src = '../assets/dragon/dragon.webp';
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; }
+    addEventListener('resize', function () { size(); if (calm) draw(9e3); });
+    addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+    var dust = []; for (var i = 0; i < 46; i++) dust.push([Math.random(), Math.random(), .4 + Math.random() * 1.6, Math.random() * 6.3]);
+    function draw(ms) {
+      var t = ms / 1000, k = calm ? 1 : Math.min(1, t / 2.4), e = 1 - Math.pow(1 - k, 4), wide = W > 760;
+      ex += (mx - ex) * .05; ey += (my - ey) * .05;
+      var s = (wide ? Math.min(H * .84, W * .46) : W * .92) * (1 + 1.1 * (1 - e));
+      var x = (wide ? W * .755 : W * .60), y = (wide ? H * .43 : H * .30);
+      x = -s * .4 + (x + s * .4) * e + ex * -34 + Math.sin(t * .6) * 8;
+      y = H * 1.05 + (y - H * 1.05) * e - Math.sin(k * Math.PI) * H * .1 + ey * -26 + Math.sin(t * .85) * 12 - scrollY * .16;
+      var r = -.42 * (1 - e) + Math.sin(t * .5) * .025;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+      g.setTransform(dpr * Math.cos(r), dpr * Math.sin(r), -dpr * Math.sin(r), dpr * Math.cos(r), dpr * x, dpr * y);
+      var iw = im.width, ih = im.height, h = s * ih / iw, a = calm ? 0 : Math.sin(t * 2.3), n = 64, prev = map(0);
+      function map(v) { var u = Math.max(0, (.47 - v) / .47); return v - Math.pow(u, 1.3) * .055 * a; }
+      for (var i = 0; i < n; i++) {
+        var v0 = i / n, y0 = map(v0), y1 = map((i + 1) / n), sway = calm ? 0 : Math.pow(Math.max(0, (v0 - .55) / .45), 1.5) * Math.sin(t * 1.6 + v0 * 3) * s * .022;
+        g.drawImage(im, 0, v0 * ih, iw, ih / n, -s / 2 + sway, -h / 2 + y0 * h, s, (y1 - y0) * h + 1);
+      }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dust.forEach(function (d) {
+        var px = (d[0] * W + t * 26 * d[2]) % (W + 20), py = (d[1] * H - t * 9 * d[2] % H + H) % H, al = .25 + .55 * Math.abs(Math.sin(t * .8 + d[3]));
+        g.globalAlpha = al; g.fillStyle = '#fff1cf'; g.beginPath(); g.arc(px, py, d[2], 0, 7); g.fill();
+      });
+      g.globalAlpha = 1;
+    }
+    function loop(ms) { if (!t0) t0 = ms; if (on) draw(ms - t0); requestAnimationFrame(loop); }
+    new IntersectionObserver(function (e) { on = e[0].isIntersecting; }).observe(c);
+    im.onload = function () { size(); if (calm) draw(9e3); else requestAnimationFrame(loop); };
+  })();
+
+  // 紹介動画
+  var frame = $('#frame'), film = $('#trailer');
+  function run() { frame.classList.add('on'); film.controls = true; var p = film.play(); if (p) p.catch(function () {}); }
+  $('#play1').addEventListener('click', run);
+  $('#toMovie').addEventListener('click', function () { setTimeout(run, 500); });
+
+  // 謎：スクロールで文と絵を替える
+  (function () {
+    var box = $('#myth'), pics = $$('#myth .pic'), says = $$('#myth .say');
+    function up(x, a, b, c, d) { return x < a || x > d ? 0 : x < b ? (x - a) / (b - a) : x > c ? 1 - (x - c) / (d - c) : 1; }
+    function paint() {
+      var r = box.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      var inn = Math.max(0, Math.min(1, 1 - r.top / innerHeight));
+      pics[0].style.opacity = Math.min(inn, 1 - up(p, .58, .68, 2, 3)); pics[0].style.transform = 'scale(' + (1.02 + p * .16) + ')';
+      pics[1].style.opacity = up(p, .60, .70, 2, 3); pics[1].style.transform = 'scale(' + (1.22 - p * .16) + ')';
+      says[0].style.opacity = Math.min(inn * 1.4 - .3, up(p, -1, 0, .18, .27));
+      says[1].style.opacity = up(p, .28, .36, .52, .60);
+      says[2].style.opacity = up(p, .68, .77, 2, 3);
+    }
+    addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+  })();
+
+  // 残り火が、下るほど消えていく
+  (function () {
+    var l = $('#lights'), f = $$('#lights i');
+    addEventListener('scroll', function () {
+      var r = l.getBoundingClientRect(), p = 1 - r.top / innerHeight, n = Math.floor((p - .28) / .09);
+      f.forEach(function (e, i) { e.classList.toggle('out', i < n); });
+    }, { passive: true });
+  })();
+
+  // 画面写真を大きく
+  var big = $('#big');
+  $$('.shots button').forEach(function (b) { b.addEventListener('click', function () { var i = big.querySelector('img'); i.src = b.dataset.full; i.alt = b.querySelector('img').alt; big.showModal(); }); });
+  big.addEventListener('click', function () { big.close(); });
+
+  // ── 最初の判定。規則は本体（CheckEngine）と同じ ──
+  (function () {
+    var BONUS = 3, BASE = 8, MAX = 4, fire = 3, stance = 1, busy = false, face = {
+      1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    // その目が**上の面**へ来るまでの向き（賽は上の面を読む）
+    var turn = { 1: [90, 0], 2: [0, 0], 3: [90, -90], 4: [90, 90], 5: [180, 0], 6: [90, 180] };
+    var dice = $$('#tray .die'), out = $('#out'), before = $('#before'), witch = $('#witch'), tray = $('#tray');
+    dice.forEach(function (d) {
+      for (var n = 1; n <= 6; n++) {
+        var i = document.createElement('i'); i.className = 'f' + n;
+        face[n].forEach(function (p) { var u = document.createElement('u'); u.style.gridArea = (Math.floor(p / 3) + 1) + '/' + (p % 3 + 1); i.appendChild(u); });
+        d.appendChild(i);
+      }
+    });
+    function target() { return BASE + [-2, 0, 2][stance]; }
+    function chance() { var w = 0, need = target() - BONUS; for (var a = 1; a < 7; a++) for (var b = 1; b < 7; b++) if (a + b === 12 || (a + b !== 2 && a + b >= need)) w++; return Math.round(w / 36 * 100); }
+    function show() {
+      var c = chance(), col = c < 35 ? 'var(--blood)' : c < 62 ? 'var(--gold)' : 'var(--jade)';
+      $('#goal').textContent = target(); $('#odds').textContent = c + '%'; $('#bar').style.width = c + '%'; $('#desk').style.setProperty('--c', col);
+      $('#need').textContent = '2d6 で ' + (target() - BONUS) + ' 以上なら成功';
+      $$('.stances button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.s === stance)); if (b.dataset.s === '0') b.disabled = fire < 1; });
+      $$('#fires i').forEach(function (e, i) { e.classList.toggle('off', i >= fire); }); $('#fires').setAttribute('aria-label', '残り火 ' + fire);
+    }
+    $$('.stances button').forEach(function (b) { b.addEventListener('click', function () { if (busy) return; stance = +b.dataset.s; show(); }); });
+    function pose(d, n, spin, tilt) {
+      var t = turn[n]; d.dataset.x = (+d.dataset.x || 0) + spin; d.dataset.y = (+d.dataset.y || 0) + spin;
+      [].forEach.call(d.children, function (f, i) { f.style.filter = i + 1 === n ? '' : 'brightness(.66)'; });
+      return 'rotateX(-52deg) rotateY(' + tilt + 'deg) rotateX(' + (+d.dataset.x + t[0]) + 'deg) rotateY(' + (+d.dataset.y + t[1]) + 'deg)';
+    }
+    function rnd() { var a = new Uint32Array(1); do { crypto.getRandomValues(a); } while (a[0] >= 4294967292); return a[0] % 6 + 1; }
+    $('#throw').addEventListener('click', function () {
+      if (busy) return; busy = true;
+      if (stance === 0) { fire--; show(); }
+      var v = [rnd(), rnd()], runs = [];
+      tray.className = 'tray'; $('#throw').disabled = true;
+      dice.forEach(function (d, i) {
+        var end = pose(d, v[i], 720, i ? -20 : 22);
+        if (!calm && d.animate) runs.push(d.animate([
+          { transform: 'translate3d(420px,-150px,0) ' + (d.style.transform || 'rotateX(0deg)'), easing: 'cubic-bezier(.3,.1,.6,1)' },
+          { transform: 'translate3d(' + (i ? 90 : 60) + 'px,26px,0) rotateX(300deg) rotateY(260deg)', offset: .38, easing: 'cubic-bezier(.2,.6,.6,1)' },
+          { transform: 'translate3d(' + (i ? 40 : 20) + 'px,-44px,0) rotateX(520deg) rotateY(470deg)', offset: .58, easing: 'cubic-bezier(.5,0,.8,.5)' },
+          { transform: end }], { duration: 1180 + i * 130, easing: 'linear' }).finished);
+        d.style.transform = end;
+      });
+      // 二つとも止まってから、出目を読む（止まった合図が来ない環境でも 4秒で進む）
+      Promise.race([Promise.all(runs), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () { setTimeout(function () { judge(v); }, calm ? 0 : 260); });
+    });
+    function judge(v) {
+      var sum = v[0] + v[1], total = sum + BONUS, goal = target(), cr = sum === 12, fu = sum === 2, ok = cr || (!fu && total >= goal), back = 0;
+      if (ok && stance === 2) back = 1;
+      if (fu) back = 1;
+      fire = Math.min(MAX, fire + back);
+      if (cr) tray.classList.add('crit'); if (fu) tray.classList.add('fumble');
+      witch.classList.add(ok ? 'dodge' : 'crash');
+      var word = cr ? 'クリティカル' : fu ? 'ファンブル' : ok ? '成功' : '失敗';
+      var note = cr ? 'ゾロ目の6。理屈を超えた何かが働いた。' : fu ? 'ゾロ目の1。最悪の目だが、失敗からしか学べないものがある。' : '';
+      if (back) note += (note ? '<br>' : '') + (fu ? '残り火 +1' : '賭けが通った。残り火が一つ戻る。');
+      var tale = ok
+        ? '考えるより先に体が動いた。半歩引いて、身を翻す。<br>箒はすぐ脇をかすめ、干し草の山に突っ込んで止まった。<br><b>ルゥ</b>「……今の見切り、素人じゃないね」'
+        : '避けきれず、巻き込まれて干し草の山へ。<br>埃と藁が舞い、しばらくお互い咳き込んだ。<br><b>ルゥ</b>「ごめん……！　派手に巻き込んだ……」';
+      out.className = 'out' + (cr ? ' cr' : ok ? '' : ' ng');
+      out.innerHTML = '<p class="sum">' + v[0] + ' ＋ ' + v[1] + ' ＋ ' + BONUS + ' ＝ <b>' + total + '</b> ／ 目標値 <b>' + goal + '</b></p><p class="verdict">' + word + '</p>'
+        + (note ? '<p class="note">' + note + '</p>' : '') + '<p class="tale">' + tale + '</p>'
+        + '<div class="next"><a class="btn btn-main" href="#get">この続きを体験版で</a><button class="btn btn-line" id="again">もう一度振る</button></div>';
+      before.hidden = true; out.hidden = false; $('#throw').disabled = false;
+      $('#again').addEventListener('click', function () {
+        out.hidden = true; before.hidden = false; tray.className = 'tray'; witch.className = 'witch'; busy = false; if (fire < 1 && stance === 0) stance = 1; show();
+        $('#throw').focus({ preventScroll: true });
+      });
+    }
+    dice.forEach(function (d, i) { d.style.transform = pose(d, i ? 5 : 6, 0, i ? -20 : 22); });
+    show();
+  })();
+})();
+</script>
+
+<script>
+// 表示とダウンロードボタンの回数を数える（SIDERA VEIL のサーバーへ。IP アドレスや端末の情報は保存しない）。
+// 運営の端末は ?nocount=1 を一度開くと数えない（?nocount=0 で戻す）。手元での確かめ（legendcog.com の外）も数えない。
+(function () {
+  'use strict';
+  if (!/(^|\.)legendcog\.com$/.test(location.hostname)) return;
   var API = 'https://sideraveil.onrender.com/api/site/hit';
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
   var m = /[?&]nocount=([01])/.exec(location.search);
@@ -260,6 +634,5 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--faint);fo
   if (btn) btn.addEventListener('click', function () { send('dl'); });
 })();
 </script>
-
 </body>
 </html>
