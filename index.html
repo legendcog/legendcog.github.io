@@ -220,6 +220,14 @@ a.card:hover .go svg{transform:translateX(4px)}
 .news-more button{cursor:pointer;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13.5px;font-weight:700;color:var(--muted);transition:.2s;white-space:nowrap}
 .news-more button:hover{color:var(--fg);border-color:rgba(236,191,110,.5)}
 .news-more[hidden]{display:none}
+.news li.none{display:block;color:var(--muted);font-size:14px}
+.news-year{margin-top:26px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+.news-year summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:18px 20px;font-weight:700}
+.news-year summary::-webkit-details-marker{display:none}
+.news-year summary::after{content:"＋";margin-left:auto;color:var(--gold);font-size:18px}
+.news-year[open] summary::after{content:"－"}
+.news-year summary small{color:var(--faint);font-weight:400;font-size:12.5px}
+.news-year ol{margin:0 14px 10px}
 
 /* ── スタジオ ── */
 .studio{background:radial-gradient(60% 70% at 100% 30%,rgba(141,124,255,.08),transparent 70%),radial-gradient(50% 60% at 0% 55%,rgba(236,191,110,.06),transparent 70%)}
@@ -422,6 +430,7 @@ html.ny .nav{border-bottom-color:rgba(236,191,110,.55)}
       </div>
       <ol class="rv" id="newsList"></ol>
       <div class="news-more" id="newsMore" hidden><button type="button" id="newsMoreBtn" aria-controls="newsList" aria-expanded="false"></button></div>
+      <div id="newsArchive"></div>
     </div>
   </section>
 
@@ -709,17 +718,35 @@ bindFilter('filters', function(f){ filt = f; renderGrid(); });
 
 // ── ニュース ──
 var nf = 'all', NEWS_SHOW = 5, newsOpen = false;
+// 年が変わると、前の年の分は「○年のニュース」に折りたたむ（日本時間。新しい記事は今までどおり NEWS のいちばん上に足す）
+var openYears = {};
+function thisYear(){
+  var y = new Date(Date.now() + 9*3600*1000).getUTCFullYear();
+  return /[?&]newyear\b/.test(location.search) ? Math.max(y, 2027) : y;
+}
+function newsRow(n, old){
+  return '<li'+(old?' class="old"':'')+'><time>'+n.d+'</time><span class="cat c-'+n.cat+'">'+CAT[n.cat][lang==='en'?1:0]+'</span><span class="txt"><b>'+esc(t(n,'b'))+'</b> <span>'+esc(t(n,'s'))+'</span></span></li>';
+}
 function renderNews(){
-  var list = NEWS.filter(function(n){ return nf==='all' || n.cat===nf; });
+  var y = thisYear();
+  var all = NEWS.filter(function(n){ return nf==='all' || n.cat===nf; });
+  var list = all.filter(function(n){ return parseInt(n.d,10) >= y; });
   var ol = document.getElementById('newsList');
-  ol.innerHTML = list.map(function(n, i){
-    return '<li'+(i>=NEWS_SHOW?' class="old"':'')+'><time>'+n.d+'</time><span class="cat c-'+n.cat+'">'+CAT[n.cat][lang==='en'?1:0]+'</span><span class="txt"><b>'+esc(t(n,'b'))+'</b> <span>'+esc(t(n,'s'))+'</span></span></li>';
-  }).join('');
+  ol.innerHTML = list.length ? list.map(function(n, i){ return newsRow(n, i>=NEWS_SHOW); }).join('')
+    : '<li class="none">'+(lang==='en' ? 'Updates for '+y+' will appear here.' : y+'年の更新は、これから載せていきます。')+'</li>';
   var rest = list.length - NEWS_SHOW, more = document.getElementById('newsMore'), btn = document.getElementById('newsMoreBtn');
   more.hidden = rest <= 0;
   ol.classList.toggle('open', newsOpen && rest > 0);
   btn.setAttribute('aria-expanded', newsOpen && rest > 0);
   btn.textContent = newsOpen ? (lang==='en' ? 'Show less' : '閉じる') : (lang==='en' ? 'Show older news ('+rest+' more)' : '過去のニュースを見る（あと'+rest+'件）');
+  var years = {};
+  all.forEach(function(n){ var k = parseInt(n.d,10); if (k < y) (years[k] = years[k] || []).push(n); });
+  var box = document.getElementById('newsArchive');
+  box.innerHTML = Object.keys(years).sort().reverse().map(function(k){
+    return '<details class="news-year" data-y="'+k+'"'+(openYears[k]?' open':'')+'><summary>'+(lang==='en' ? 'News from '+k : k+'年のニュース')
+      +' <small>'+years[k].length+(lang==='en' ? ' items' : '件')+'</small></summary><ol>'+years[k].map(function(n){ return newsRow(n, false); }).join('')+'</ol></details>';
+  }).join('');
+  [].forEach.call(box.querySelectorAll('details'), function(d){ d.addEventListener('toggle', function(){ openYears[d.dataset.y] = d.open; }); });
 }
 document.getElementById('newsMoreBtn').addEventListener('click', function(){
   newsOpen = !newsOpen; renderNews();
