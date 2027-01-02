@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Legendcog アクセス数（運営）</title>
+<style>
+  :root { --bg:#14110e; --panel:#1f1a15; --line:#3a3026; --ink:#f2ead9; --dim:#a99d88; --brass:#d3a95a; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 system-ui, "Yu Gothic UI", "Hiragino Sans", sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.25rem; color:var(--brass); margin:8px 0 16px; }
+  h2 { font-size:1rem; margin:28px 0 8px; color:var(--brass); }
+  form, .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  input, button, select { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px; }
+  button { cursor:pointer; border-color:var(--brass); }
+  #status { color:var(--dim); margin:10px 0; min-height:1.7em; }
+  #status.err { color:#ff9b8a; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); font-variant-numeric:tabular-nums; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { color:var(--dim); font-weight:600; }
+  td small { color:var(--dim); margin-left:4px; }
+  p.note { color:var(--dim); font-size:.9rem; }
+  a { color:var(--brass); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Legendcog アクセス数（運営）</h1>
+  <form id="f">
+    <input id="token" type="password" placeholder="運営者のパスワード" autocomplete="current-password">
+    <button type="submit">見る</button>
+  </form>
+  <div id="status"></div>
+  <div id="view" hidden>
+    <h2>公式サイトと紹介ページ（表示された回数）</h2>
+    <div class="scroll"><table id="views"></table></div>
+    <h2>ゲーム（遊ばれた回数）</h2>
+    <div class="scroll"><table id="plays"></table></div>
+    <p class="note">かっこの中は人数の目安です（同じブラウザは1日1回と数えます）。『空飛ぶ竜と冒険者』は体験版を配っているので、ダウンロードボタンが押された回数です。</p>
+    <h2>日ごと</h2>
+    <div class="bar"><select id="pick"></select></div>
+    <div class="scroll"><table id="days"></table></div>
+    <h2>この端末を数えない</h2>
+    <p class="note">自分で見た分を入れないように、この端末のこのブラウザで、下のリンクをひとつずつ一度だけ開いてください（ページごとに覚えます）。戻すときは、アドレスの最後を nocount=0 にして開きます。</p>
+    <p id="nocount"></p>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = (function () { try { return localStorage.getItem('lc-stats-api') || 'https://sideraveil.onrender.com'; } catch (e) { return 'https://sideraveil.onrender.com'; } })();
+  var KEY = 'lc-counter-token';
+  var NAMES = { top: '公式サイト（トップ）', sidera: 'SIDERA VEIL', astral: 'ASTRAL SATELLITE', tenohira: 'てのひら系譜', hyakki: '百鬼ぎゅうぎゅう', steam: '蒸気の街の技工師', hidamari: 'ひだまり島ぐらし', tantei: '探偵は二度読む', zankyo: '十七時の残響', dragon: '空飛ぶ竜と冒険者' };
+  var ORDER = Object.keys(NAMES);
+  var ORIGINS = ['https://legendcog.com/', 'https://sidera.legendcog.com/', 'https://astral.legendcog.com/intro', 'https://tenohira.legendcog.com/intro', 'https://hyakki.legendcog.com/intro', 'https://steam.legendcog.com/intro.html', 'https://hidamari.legendcog.com/intro.html', 'https://tantei.legendcog.com/intro', 'https://zankyo.legendcog.com/'];
+  var $ = function (s) { return document.querySelector(s); };
+  var data = null;
+
+  function el(tag, text) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; return e; }
+  function status(msg, err) { $('#status').textContent = msg; $('#status').className = err ? 'err' : ''; }
+  function fmt(n) { return Number(n || 0).toLocaleString('ja-JP'); }
+  function weekStart(today) { var d = new Date(today + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 6); return d.toISOString().slice(0, 10); }
+
+  function sum(page, field, from, to) {
+    return ((data.pages[page] || {}).days || []).reduce(function (a, d) { return d.day >= from && d.day <= to ? a + (d[field] || 0) : a; }, 0);
+  }
+
+  // rows: [page, 回数の欄, 人数の欄（無ければ null）]
+  function table(target, rows) {
+    var t = $(target); t.textContent = '';
+    var head = el('thead'), hr = el('tr');
+    ['', '今日', 'この7日間', 'これまで'].forEach(function (h) { hr.appendChild(el('th', h)); });
+    head.appendChild(hr); t.appendChild(head);
+    var body = el('tbody');
+    var ranges = [[data.today, data.today], [weekStart(data.today), data.today], ['0000-00-00', '9999-99-99']];
+    rows.forEach(function (r) {
+      var tr = el('tr'); tr.appendChild(el('td', NAMES[r[0]] + (r[1] === 'dl' ? '（体験版）' : '')));
+      ranges.forEach(function (g) {
+        var td = el('td', fmt(sum(r[0], r[1], g[0], g[1])));
+        if (r[2]) td.appendChild(el('small', '(' + fmt(sum(r[0], r[2], g[0], g[1])) + ')'));
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    t.appendChild(body);
+  }
+
+  function daily() {
+    var page = $('#pick').value, t = $('#days'); t.textContent = '';
+    var cols = [['view', '表示'], ['visit', '見た人'], ['play', '遊ばれた回数'], ['player', '遊んだ人']];
+    if (page === 'dragon') cols = [['view', '表示'], ['visit', '見た人'], ['dl', 'ダウンロード']];
+    if (page === 'top') cols = [['view', '表示'], ['visit', '見た人']];
+    var head = el('thead'), hr = el('tr');
+    hr.appendChild(el('th', '日付（日本時間）'));
+    cols.forEach(function (c) { hr.appendChild(el('th', c[1])); });
+    head.appendChild(hr); t.appendChild(head);
+    var body = el('tbody'), days = ((data.pages[page] || {}).days || []).slice(0, 60);
+    days.forEach(function (d) {
+      var tr = el('tr'); tr.appendChild(el('td', d.day));
+      cols.forEach(function (c) { tr.appendChild(el('td', fmt(d[c[0]]))); });
+      body.appendChild(tr);
+    });
+    if (!days.length) { var tr = el('tr'), td = el('td', 'まだ記録がありません'); td.colSpan = cols.length + 1; tr.appendChild(td); body.appendChild(tr); }
+    t.appendChild(body);
+  }
+
+  function draw() {
+    table('#views', ORDER.map(function (p) { return [p, 'view', 'visit']; }));
+    table('#plays', ORDER.filter(function (p) { return p !== 'top'; }).map(function (p) { return p === 'dragon' ? [p, 'dl', null] : [p, 'play', 'player']; }));
+    daily();
+    $('#view').hidden = false;
+  }
+
+  function load(token) {
+    status('読み込んでいます…（サーバーが休んでいると、1分ほどかかります）');
+    fetch(API + '/api/admin/site?page=all', { cache: 'no-store', headers: { 'X-Admin': token } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { status(j.err || '読めませんでした', true); return; }
+        try { sessionStorage.setItem(KEY, token); } catch (e) {}
+        data = j; draw(); status('読み込みました（' + new Date().toLocaleTimeString('ja-JP') + '）');
+      })
+      .catch(function () { status('つながりませんでした。少し待ってから、もう一度「見る」を押してください。', true); });
+  }
+
+  ORDER.forEach(function (p) { var o = el('option', NAMES[p]); o.value = p; $('#pick').appendChild(o); });
+  ORIGINS.forEach(function (u) {
+    var a = el('a', u.replace('https://', '')); a.href = u + '?nocount=1'; a.target = '_blank'; a.rel = 'noopener';
+    $('#nocount').appendChild(a); $('#nocount').appendChild(el('br'));
+  });
+  $('#pick').onchange = daily;
+  $('#f').onsubmit = function (e) { e.preventDefault(); var t = $('#token').value.trim(); if (t) load(t); else status('パスワードを入れてください', true); };
+  var saved = ''; try { saved = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+  if (saved) { $('#token').value = saved; load(saved); }
+})();
+</script>
+</body>
+</html>
